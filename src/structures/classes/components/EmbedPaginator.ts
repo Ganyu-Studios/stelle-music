@@ -25,7 +25,6 @@ import { type Omit, PaginatorButtonCustomIds, PaginatorButtonIdentifiers } from 
 import { InvalidComponentRun, InvalidEmbedsLength, InvalidMessage, InvalidPageNumber } from "#stelle/utils/errors.js";
 import { ComponentOps } from "#stelle/utils/functions/internal/components.js";
 import { ms } from "#stelle/utils/functions/internal/time.js";
-import { UtilsOps } from "#stelle/utils/functions/internal/utils.js";
 
 /**
  * The options of the paginator reply.
@@ -90,6 +89,13 @@ interface PaginatorOptions {
      * @default null
      */
     message: MessageStructure | WebhookMessageStructure | null;
+    /**
+     * Whether the paginator message was sent as a followup. A followup isn't the interaction's original response, so
+     * it's edited through its own message instead of `ctx.editOrReply` (which would edit the original response).
+     * @type {boolean}
+     * @default false
+     */
+    followup: boolean;
 }
 
 /**
@@ -110,7 +116,7 @@ type ComponentInteraction = ButtonInteraction & StringSelectMenuInteraction;
 /**
  * The required options of the paginator.
  */
-type PartialPaginatorOptions = MakeRequired<Partial<Omit<PaginatorOptions, "message" | "pages">>, "ctx">;
+type PartialPaginatorOptions = MakeRequired<Partial<Omit<PaginatorOptions, "message" | "pages" | "followup">>, "ctx">;
 
 /**
  * A regex to match any custom id.
@@ -237,6 +243,7 @@ export class EmbedPaginator {
             time: options.time ?? DEFAULT_TIME,
             pages: 0,
             message: null,
+            followup: false,
         };
     }
 
@@ -259,6 +266,8 @@ export class EmbedPaginator {
             flags: ephemeral ? MessageFlags.Ephemeral : undefined,
         };
 
+        this.options.followup = !!followup;
+
         if (followup) this.options.message = await this.options.ctx.followup(body);
         else this.options.message = await this.options.ctx.editOrReply(body, true);
 
@@ -277,7 +286,10 @@ export class EmbedPaginator {
                 });
             },
             onStop: async (): Promise<void> => {
-                if (this.options.message && !UtilsOps.flags(this.options.message.flags, [MessageFlags.Ephemeral])) {
+                // Ephemeral messages are disabled too: the interaction token can edit them for 15 minutes, well past the
+                // default idle, and leaving them active shows "Interaction failed" to whoever clicks after the collector
+                // stopped. A longer idle that outlives the token just fails quietly in `edit`.
+                if (this.options.message) {
                     await this.edit({
                         components: ComponentOps.update(this.options.message, {
                             disabled: true,
@@ -323,8 +335,11 @@ export class EmbedPaginator {
 
                                 this.options.pages = n;
 
-                                // funny thing
-                                if (!interaction.replied || !interaction.deferred) await interaction.deferUpdate();
+                                // Acknowledge only if the component's run hasn't already: a second response throws
+                                // INTERACTION_ALREADY_REPLIED. Check `replied`, not `deferred` (only deferReply sets it,
+                                // deferUpdate doesn't), and `replied` is set once the response lands, so a run must
+                                // await its own reply before calling setPage.
+                                if (!interaction.replied) await interaction.deferUpdate();
 
                                 await this.update();
                             });
@@ -445,19 +460,11 @@ export class EmbedPaginator {
     public async edit(body: InteractionCreateBodyRequest | InteractionMessageUpdateBodyRequest): Promise<this> {
         if (!this.options.message) throw new InvalidMessage("I can't edit the message to an unknown pagination.");
 
-        await this.options.ctx.editOrReply(body).catch((): null => null);
+        // A followup is edited through its own webhook message: `editOrReply` would edit the interaction's original
+        // response, a different message.
+        if (this.options.followup) await this.options.message.edit(body).catch((): null => null);
+        else await this.options.ctx.editOrReply(body).catch((): null => null);
 
-        return this;
-    }
-
-    /**
-     *
-     * Send a followup message. A shortcut to using the context followup method.
-     * @param {MessageWebhookCreateBodyRequest} body The body of the message
-     * @returns {Promise<this>} The paginator instance.
-     */
-    public async followup(body: MessageWebhookCreateBodyRequest): Promise<this> {
-        this.options.message = await this.options.ctx.followup(body);
         return this;
     }
 
