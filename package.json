@@ -61,10 +61,10 @@
     "dependencies": {
         "@prisma/client": "6.19.3",
         "hoshimi": "0.6.2-dev-44409975731.0",
-        "imagescript": "^4.0.1",
+        "imagescript": "^4.3.0",
         "meowdb": "^2.2.3",
-        "seyfert": "6.0.0",
-        "yunaforseyfert": "^1.2.4",
+        "seyfert": "6.1.0",
+        "yunaforseyfert": "^1.2.5",
         "zod": "^4.6.7"
     },
     "devDependencies": {
@@ -72,14 +72,14 @@
         "@slipher/eslint-plugin": "^1.1.0",
         "@types/bun": "1.4.5",
         "@typescript/native": "npm:typescript@^7.0.2",
-        "eslint": "^10.15.0",
+        "eslint": "^10.16.0",
         "husky": "^9.1.7",
-        "lint-staged": "^17.6.2",
-        "oxfmt": "^0.80.0",
-        "oxlint": "^1.95.0",
+        "lint-staged": "^17.7.0",
+        "oxfmt": "^0.82.0",
+        "oxlint": "^1.97.0",
         "prisma": "6.19.3",
         "typescript": "npm:@typescript/typescript6@^6.0.2",
-        "typescript-eslint": "^8.74.0"
+        "typescript-eslint": "^8.75.0"
     },
     "trustedDependencies": [
         "@prisma/client",
