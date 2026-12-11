@@ -64,7 +64,7 @@
         "imagescript": "^4.3.0",
         "meowdb": "^2.2.3",
         "seyfert": "6.1.0",
-        "yunaforseyfert": "^1.2.5",
+        "yunaforseyfert": "^1.2.6",
         "zod": "^4.6.7"
     },
     "devDependencies": {
