@@ -15,6 +15,12 @@
 4. Try to be clear and concise as possible.
 5. Open a PR (If it is possible)
 
+## Lint & format
+
+- `bun run lint` runs `veslint` over `src` with `veslint.config.json`; `bun run lint:fix` applies its fixes.
+- `bun run format` and `bun run format:check` run `oxfmt`, which owns layout and import order.
+- `veslint.config.json` is the resolved form of the former `eslint.config.mjs`. To regenerate it, temporarily install `eslint`, `typescript-eslint`, `@marcrock22/eslintcf` and `@slipher/eslint-plugin`, run `bunx @marcrock22/veslint --print-config src`, and keep the `rules`, `linterOptions` and `languageOptions` sections of its single `configs` entry.
+
 ## 🐛 Issues
 
 By using github for bugs and implementations. It is recommended to make a clear description with the necessary steps to reproduce the issue.
