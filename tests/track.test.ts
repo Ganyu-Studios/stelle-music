@@ -15,7 +15,7 @@ function makeUser(data: Record<string, unknown>): User {
     return Object.assign(Object.create(User.prototype), data) as User;
 }
 
-test("strips a user down to id, username and tag (drops everything else)", () => {
+void test("strips a user down to id, username and tag (drops everything else)", () => {
     const user = makeUser({
         // Own props seyfert would carry that must NOT leak into the requester snapshot.
         client: {},
@@ -30,20 +30,20 @@ test("strips a user down to id, username and tag (drops everything else)", () =>
     assert.deepEqual(TrackOps.requesterFn(user), { id: "123", username: "aaron", tag: "Aaron" });
 });
 
-test("falls back to username#discriminator when the user has no global name", () => {
+void test("falls back to username#discriminator when the user has no global name", () => {
     const user = makeUser({ id: "1", username: "legacy", discriminator: "1234", globalName: null, bot: false });
 
     assert.deepEqual(TrackOps.requesterFn(user), { id: "1", username: "legacy", tag: "legacy#1234" });
 });
 
-test("uses the username as the tag for bots", () => {
+void test("uses the username as the tag for bots", () => {
     const user = makeUser({ id: "9", username: "Stelle", discriminator: "0", globalName: "Stelle", bot: true });
 
     // Bots get the plain username, not the `tag` getter value.
     assert.deepEqual(TrackOps.requesterFn(user), { id: "9", username: "Stelle", tag: "Stelle" });
 });
 
-test("returns a non-user requester (an already-stored snapshot) unchanged", () => {
+void test("returns a non-user requester (an already-stored snapshot) unchanged", () => {
     const snapshot = { id: "42", username: "cached", tag: "cached" };
 
     // Not a `User` instance, so it passes through untouched (same reference).

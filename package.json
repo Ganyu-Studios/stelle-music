@@ -31,9 +31,8 @@
         "test": "bun test tests/",
         "start": "bun src/index.ts",
         "dev": "bun src/index.ts --debug --dev",
-        "lint": "oxlint && eslint src",
-        "lint:fix": "oxlint --fix && eslint src --fix",
-        "lint:seyfert": "eslint src",
+        "lint": "veslint src tests --config veslint.config.json",
+        "lint:fix": "veslint src tests --config veslint.config.json --fix",
         "format": "oxfmt",
         "format:check": "oxfmt --check",
         "db:generate": "bunx --bun prisma generate",
@@ -42,12 +41,11 @@
         "prepare": "husky"
     },
     "lint-staged": {
-        "**/*.{js,jsx,ts,tsx,mjs,cjs}": [
-            "oxlint --fix",
-            "eslint --fix",
+        "{src,tests}/**/*.{ts,tsx,mts,cts}": [
+            "veslint --config veslint.config.json --fix",
             "oxfmt"
         ],
-        "**/*.{json,jsonc}": [
+        "**/*.{js,jsx,ts,tsx,mts,cts,mjs,cjs,json,jsonc}": [
             "oxfmt"
         ]
     },
@@ -63,23 +61,19 @@
         "hoshimi": "0.6.2-dev-44409975731.0",
         "imagescript": "^4.3.0",
         "meowdb": "^2.2.3",
-        "seyfert": "6.1.0",
+        "seyfert": "^6.1.1-dev-48907975468.0",
         "yunaforseyfert": "^1.2.6",
         "zod": "^4.6.7"
     },
     "devDependencies": {
-        "@marcrock22/eslintcf": "^0.0.3",
-        "@slipher/eslint-plugin": "^1.1.0",
+        "@marcrock22/veslint": "^0.51.0",
         "@types/bun": "1.4.5",
         "@typescript/native": "npm:typescript@^7.0.2",
-        "eslint": "^10.16.0",
         "husky": "^9.1.7",
         "lint-staged": "^17.7.0",
         "oxfmt": "^0.82.0",
-        "oxlint": "^1.97.0",
         "prisma": "6.19.3",
-        "typescript": "npm:@typescript/typescript6@^6.0.2",
-        "typescript-eslint": "^8.75.0"
+        "typescript": "npm:@typescript/typescript6@^6.0.2"
     },
     "trustedDependencies": [
         "@prisma/client",

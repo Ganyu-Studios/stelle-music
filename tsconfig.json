@@ -7,7 +7,6 @@
         "module": "NodeNext",
         "moduleResolution": "NodeNext",
         "noEmit": true,
-        "allowJs": true,
         "removeComments": true,
         "noEmitOnError": true,
         "allowSyntheticDefaultImports": true,
@@ -34,8 +33,7 @@
         "./src/**/*",
         "./tests/**/*",
         "./seyfert.config.ts",
-        "./prisma.config.ts",
-        "./eslint.config.mjs"
+        "./prisma.config.ts"
     ],
     "exclude": ["node_modules", "dist", "generated"]
 }

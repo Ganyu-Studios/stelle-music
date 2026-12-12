@@ -15,7 +15,7 @@ const { MatchOps } = await import("#stelle/utils/functions/internal/quiz.js");
 /**
  * Guesses that SHOULD be accepted for a given target, grouped by what tolerance they exercise.
  */
-const ACCEPT: Array<[guess: string, target: string, why: string]> = [
+const ACCEPT: [guess: string, target: string, why: string][] = [
     ["Blinding Lights", "Blinding Lights", "exact"],
     ["blinding lights", "Blinding Lights", "case"],
     ["beyonce", "Beyoncé", "diacritics"],
@@ -41,7 +41,7 @@ const ACCEPT: Array<[guess: string, target: string, why: string]> = [
 /**
  * Guesses that SHOULD be rejected (different track/artist, or too vague to count).
  */
-const REJECT: Array<[guess: string, target: string, why: string]> = [
+const REJECT: [guess: string, target: string, why: string][] = [
     ["hello", "Blinding Lights", "unrelated"],
     ["love", "Love Story", "single common word must not match"],
     ["taylor swift", "Kanye West", "different artist"],
@@ -52,13 +52,13 @@ const REJECT: Array<[guess: string, target: string, why: string]> = [
 ];
 
 for (const [guess, target, why] of ACCEPT) {
-    test(`accepts "${guess}" ~ "${target}" (${why})`, (): void => {
+    void test(`accepts "${guess}" ~ "${target}" (${why})`, (): void => {
         assert.equal(MatchOps.matches(guess, target), true);
     });
 }
 
 for (const [guess, target, why] of REJECT) {
-    test(`rejects "${guess}" ~ "${target}" (${why})`, (): void => {
+    void test(`rejects "${guess}" ~ "${target}" (${why})`, (): void => {
         assert.equal(MatchOps.matches(guess, target), false);
     });
 }

@@ -1,0 +1,929 @@
+{
+    "$schema": "./node_modules/@marcrock22/veslint/schema.json",
+    "ignores": ["**/node_modules/**", "**/generated/**"],
+    "rules": {
+        "constructor-super": ["error"],
+        "for-direction": ["error"],
+        "getter-return": [
+            "error",
+            {
+                "allowImplicit": false
+            }
+        ],
+        "no-async-promise-executor": ["error"],
+        "no-case-declarations": ["error"],
+        "no-class-assign": ["error"],
+        "no-compare-neg-zero": ["error"],
+        "no-cond-assign": ["error", "except-parens"],
+        "no-const-assign": ["error"],
+        "no-constant-binary-expression": [
+            "error",
+            {
+                "checkRelationalComparisons": false
+            }
+        ],
+        "no-constant-condition": [
+            "error",
+            {
+                "checkLoops": "allExceptWhileTrue"
+            }
+        ],
+        "no-control-regex": ["error"],
+        "no-debugger": ["error"],
+        "no-delete-var": ["error"],
+        "no-dupe-args": ["error"],
+        "no-dupe-else-if": ["error"],
+        "no-dupe-keys": ["error"],
+        "no-duplicate-case": ["error"],
+        "no-empty": [
+            "error",
+            {
+                "allowEmptyCatch": false
+            }
+        ],
+        "no-empty-character-class": ["error"],
+        "no-empty-pattern": [
+            "error",
+            {
+                "allowObjectPatternsAsParameters": false
+            }
+        ],
+        "no-empty-static-block": ["error"],
+        "no-ex-assign": ["error"],
+        "no-extra-boolean-cast": ["error", {}],
+        "no-fallthrough": [
+            "error",
+            {
+                "allowEmptyCase": false,
+                "reportUnusedFallthroughComment": false
+            }
+        ],
+        "no-func-assign": ["error"],
+        "no-global-assign": [
+            "error",
+            {
+                "exceptions": []
+            }
+        ],
+        "no-import-assign": ["error"],
+        "no-invalid-regexp": ["error", {}],
+        "no-irregular-whitespace": [
+            "error",
+            {
+                "skipComments": false,
+                "skipJSXText": false,
+                "skipRegExps": false,
+                "skipStrings": true,
+                "skipTemplates": false
+            }
+        ],
+        "no-loss-of-precision": ["error"],
+        "no-misleading-character-class": [
+            "error",
+            {
+                "allowEscape": false
+            }
+        ],
+        "no-new-native-nonconstructor": ["error"],
+        "no-nonoctal-decimal-escape": ["error"],
+        "no-obj-calls": ["error"],
+        "no-octal": ["error"],
+        "no-prototype-builtins": ["error"],
+        "no-regex-spaces": ["error"],
+        "no-self-assign": [
+            "error",
+            {
+                "props": true
+            }
+        ],
+        "no-setter-return": ["error"],
+        "no-shadow-restricted-names": [
+            "error",
+            {
+                "reportGlobalThis": true
+            }
+        ],
+        "no-sparse-arrays": ["error"],
+        "no-this-before-super": ["error"],
+        "no-unassigned-vars": ["error"],
+        "no-unexpected-multiline": ["error"],
+        "no-unreachable": ["error"],
+        "no-unsafe-finally": ["error"],
+        "no-unsafe-negation": [
+            "error",
+            {
+                "enforceForOrderingRelations": false
+            }
+        ],
+        "no-unsafe-optional-chaining": [
+            "error",
+            {
+                "disallowArithmeticOperators": false
+            }
+        ],
+        "no-unused-labels": ["error"],
+        "no-useless-assignment": ["error"],
+        "no-useless-backreference": ["error"],
+        "no-useless-catch": ["error"],
+        "no-useless-escape": [
+            "error",
+            {
+                "allowRegexCharacters": []
+            }
+        ],
+        "no-with": ["error"],
+        "preserve-caught-error": [
+            "error",
+            {
+                "requireCatchParameter": false,
+                "errorClassNames": []
+            }
+        ],
+        "require-yield": ["error"],
+        "use-isnan": [
+            "error",
+            {
+                "enforceForIndexOf": false,
+                "enforceForSwitchCase": true
+            }
+        ],
+        "valid-typeof": [
+            "error",
+            {
+                "requireStringLiterals": false
+            }
+        ],
+        "no-var": ["error"],
+        "prefer-const": [
+            "error",
+            {
+                "destructuring": "any",
+                "ignoreReadBeforeAssign": false
+            }
+        ],
+        "prefer-rest-params": ["error"],
+        "prefer-spread": ["error"],
+        "@typescript-eslint/await-thenable": ["error"],
+        "@typescript-eslint/no-array-constructor": ["error"],
+        "@typescript-eslint/no-array-delete": ["error"],
+        "@typescript-eslint/no-base-to-string": ["error"],
+        "@typescript-eslint/no-duplicate-enum-values": ["error"],
+        "@typescript-eslint/no-duplicate-type-constituents": ["error"],
+        "@typescript-eslint/no-extra-non-null-assertion": ["error"],
+        "@typescript-eslint/no-floating-promises": ["error"],
+        "@typescript-eslint/no-for-in-array": ["error"],
+        "no-implied-eval": ["error"],
+        "@typescript-eslint/no-implied-eval": ["error"],
+        "@typescript-eslint/no-misused-new": ["error"],
+        "@typescript-eslint/no-misused-promises": ["error"],
+        "@typescript-eslint/no-namespace": ["error"],
+        "@typescript-eslint/no-non-null-asserted-optional-chain": ["error"],
+        "@typescript-eslint/no-redundant-type-constituents": ["error"],
+        "@typescript-eslint/no-require-imports": ["error"],
+        "@typescript-eslint/no-this-alias": ["error"],
+        "@typescript-eslint/no-unnecessary-type-assertion": ["error"],
+        "@typescript-eslint/no-unnecessary-type-constraint": ["error"],
+        "@typescript-eslint/no-unsafe-argument": ["error"],
+        "@typescript-eslint/no-unsafe-assignment": ["error"],
+        "@typescript-eslint/no-unsafe-call": ["error"],
+        "@typescript-eslint/no-unsafe-declaration-merging": ["error"],
+        "@typescript-eslint/no-unsafe-enum-comparison": ["error"],
+        "@typescript-eslint/no-unsafe-function-type": ["error"],
+        "@typescript-eslint/no-unsafe-member-access": ["error"],
+        "@typescript-eslint/no-unsafe-return": ["error"],
+        "@typescript-eslint/no-unsafe-unary-minus": ["error"],
+        "@typescript-eslint/no-unused-expressions": [
+            "error",
+            {
+                "allowShortCircuit": false,
+                "allowTaggedTemplates": false,
+                "allowTernary": false
+            }
+        ],
+        "@typescript-eslint/no-unused-vars": [
+            "error",
+            {
+                "args": "all",
+                "argsIgnorePattern": "^_",
+                "caughtErrors": "all",
+                "caughtErrorsIgnorePattern": "^_",
+                "destructuredArrayIgnorePattern": "^_",
+                "varsIgnorePattern": "^_",
+                "ignoreRestSiblings": true
+            }
+        ],
+        "@typescript-eslint/no-wrapper-object-types": ["error"],
+        "no-throw-literal": ["error"],
+        "@typescript-eslint/only-throw-error": ["error"],
+        "@typescript-eslint/prefer-as-const": ["error"],
+        "@typescript-eslint/prefer-namespace-keyword": ["error"],
+        "@typescript-eslint/prefer-promise-reject-errors": ["error"],
+        "@typescript-eslint/require-await": ["error"],
+        "@typescript-eslint/restrict-plus-operands": ["error"],
+        "@typescript-eslint/restrict-template-expressions": [
+            "error",
+            {
+                "allowNullish": false,
+                "allowNever": false,
+                "allowAny": false,
+                "allowArray": false,
+                "allowRegExp": false
+            }
+        ],
+        "@typescript-eslint/triple-slash-reference": ["error"],
+        "@typescript-eslint/unbound-method": ["error"],
+        "@typescript-eslint/adjacent-overload-signatures": ["error"],
+        "@typescript-eslint/array-type": ["error"],
+        "@typescript-eslint/class-literal-property-style": ["error"],
+        "@typescript-eslint/consistent-generic-constructors": ["error"],
+        "@typescript-eslint/consistent-indexed-object-style": ["error"],
+        "@typescript-eslint/consistent-type-assertions": ["error"],
+        "dot-notation": [
+            "error",
+            {
+                "allowKeywords": true,
+                "allowPattern": ""
+            }
+        ],
+        "@typescript-eslint/dot-notation": [
+            "error",
+            {
+                "allowIndexSignaturePropertyAccess": false,
+                "allowKeywords": true,
+                "allowPattern": "",
+                "allowPrivateClassPropertyAccess": false,
+                "allowProtectedClassPropertyAccess": false
+            }
+        ],
+        "@typescript-eslint/no-confusing-non-null-assertion": ["error"],
+        "@typescript-eslint/no-empty-function": [
+            "error",
+            {
+                "allow": []
+            }
+        ],
+        "@typescript-eslint/non-nullable-type-assertion-style": ["error"],
+        "@typescript-eslint/prefer-find": ["error"],
+        "@typescript-eslint/prefer-for-of": ["error"],
+        "@typescript-eslint/prefer-function-type": ["error"],
+        "@typescript-eslint/prefer-includes": ["error"],
+        "@typescript-eslint/prefer-nullish-coalescing": [
+            "error",
+            {
+                "ignorePrimitives": true
+            }
+        ],
+        "@typescript-eslint/prefer-optional-chain": ["error"],
+        "@typescript-eslint/prefer-regexp-exec": ["error"],
+        "@typescript-eslint/prefer-string-starts-ends-with": ["error"],
+        "@typescript-eslint/no-misused-spread": ["error"],
+        "@typescript-eslint/no-unnecessary-type-conversion": ["error"],
+        "@typescript-eslint/no-useless-default-assignment": ["error"],
+        "@typescript-eslint/no-unused-private-class-members": ["error"],
+        "@typescript-eslint/consistent-type-imports": [
+            "error",
+            {
+                "fixStyle": "separate-type-imports",
+                "disallowTypeAnnotations": false
+            }
+        ],
+        "@typescript-eslint/no-deprecated": ["error"],
+        "@typescript-eslint/no-extraneous-class": ["error"],
+        "@typescript-eslint/no-import-type-side-effects": ["error"],
+        "@typescript-eslint/no-meaningless-void-operator": ["error"],
+        "@typescript-eslint/no-dynamic-delete": ["error"],
+        "@typescript-eslint/no-non-null-asserted-nullish-coalescing": ["error"],
+        "@typescript-eslint/no-mixed-enums": ["error"],
+        "@typescript-eslint/no-unnecessary-boolean-literal-compare": ["error"],
+        "@typescript-eslint/no-unnecessary-condition": [
+            "error",
+            {
+                "allowConstantLoopConditions": "only-allowed-literals",
+                "checkTypePredicates": true
+            }
+        ],
+        "@typescript-eslint/no-unnecessary-parameter-property-assignment": [
+            "error"
+        ],
+        "@typescript-eslint/no-useless-constructor": ["error"],
+        "@typescript-eslint/return-await": ["error"],
+        "@typescript-eslint/switch-exhaustiveness-check": [
+            "error",
+            {
+                "considerDefaultExhaustiveForUnions": true
+            }
+        ],
+        "@typescript-eslint/unified-signatures": ["error"],
+        "@typescript-eslint/use-unknown-in-catch-callback-variable": ["error"],
+        "@typescript-eslint/no-useless-empty-export": ["error"],
+        "@typescript-eslint/no-unnecessary-qualifier": ["error"],
+        "@typescript-eslint/no-unnecessary-template-expression": ["error"],
+        "@typescript-eslint/no-unnecessary-type-arguments": ["error"],
+        "@typescript-eslint/prefer-enum-initializers": ["error"],
+        "array-callback-return": [
+            "error",
+            {
+                "allowImplicit": false,
+                "checkForEach": false,
+                "allowVoid": false
+            }
+        ],
+        "no-constructor-return": ["error"],
+        "no-inner-declarations": [
+            "error",
+            "functions",
+            {
+                "blockScopedFunctions": "allow"
+            }
+        ],
+        "no-promise-executor-return": [
+            "error",
+            {
+                "allowVoid": false
+            }
+        ],
+        "no-self-compare": ["error"],
+        "no-template-curly-in-string": ["error"],
+        "no-unmodified-loop-condition": [
+            "error",
+            {
+                "checkConditionalExpressions": false
+            }
+        ],
+        "no-unreachable-loop": [
+            "error",
+            {
+                "ignore": []
+            }
+        ],
+        "@typescript-eslint/prefer-reduce-type-parameter": ["error"],
+        "@typescript-eslint/prefer-return-this-type": ["error"],
+        "@typescript-eslint/related-getter-setter-pairs": ["error"],
+        "@typescript-eslint/no-dupe-class-members": ["error"],
+        "require-atomic-updates": [
+            "error",
+            {
+                "allowProperties": false
+            }
+        ],
+        "arrow-body-style": ["error", "as-needed"],
+        "block-scoped-var": ["error"],
+        "consistent-this": ["error", "that"],
+        "default-case-last": ["error"],
+        "eqeqeq": ["error", "always"],
+        "func-name-matching": ["error", "always"],
+        "func-names": ["error", "always", {}],
+        "grouped-accessor-pairs": [
+            "error",
+            "anyOrder",
+            {
+                "enforceForTSTypes": false
+            }
+        ],
+        "logical-assignment-operators": ["error", "always"],
+        "no-caller": ["error"],
+        "no-div-regex": ["error"],
+        "no-else-return": [
+            "error",
+            {
+                "allowElseIf": true
+            }
+        ],
+        "no-eq-null": ["error"],
+        "no-extend-native": [
+            "error",
+            {
+                "exceptions": []
+            }
+        ],
+        "no-extra-bind": ["error"],
+        "no-extra-label": ["error"],
+        "no-implicit-coercion": [
+            "error",
+            {
+                "allow": [],
+                "boolean": false,
+                "disallowTemplateShorthand": false,
+                "number": true,
+                "string": true
+            }
+        ],
+        "no-implicit-globals": [
+            "error",
+            {
+                "lexicalBindings": false
+            }
+        ],
+        "no-invalid-this": [
+            "error",
+            {
+                "capIsConstructor": true
+            }
+        ],
+        "no-iterator": ["error"],
+        "no-label-var": ["error"],
+        "no-labels": [
+            "error",
+            {
+                "allowLoop": false,
+                "allowSwitch": false
+            }
+        ],
+        "no-lone-blocks": ["error"],
+        "no-lonely-if": ["error"],
+        "no-loop-func": ["error"],
+        "no-multi-str": ["error"],
+        "no-negated-condition": ["error"],
+        "no-new": ["error"],
+        "no-new-func": ["error"],
+        "no-new-wrappers": ["error"],
+        "no-object-constructor": ["error"],
+        "no-octal-escape": ["error"],
+        "no-proto": ["error"],
+        "no-restricted-exports": ["error", {}],
+        "no-restricted-globals": ["error"],
+        "no-restricted-imports": ["error"],
+        "no-restricted-properties": ["error"],
+        "no-restricted-syntax": ["error"],
+        "no-return-assign": ["error", "except-parens"],
+        "no-script-url": ["error"],
+        "no-sequences": [
+            "error",
+            {
+                "allowInParentheses": true
+            }
+        ],
+        "no-useless-call": ["error"],
+        "no-useless-computed-key": [
+            "error",
+            {
+                "enforceForClassMembers": true
+            }
+        ],
+        "no-useless-concat": ["error"],
+        "no-useless-rename": [
+            "error",
+            {
+                "ignoreDestructuring": false,
+                "ignoreImport": false,
+                "ignoreExport": false
+            }
+        ],
+        "no-useless-return": ["error"],
+        "no-warning-comments": [
+            "error",
+            {
+                "location": "start",
+                "terms": ["todo", "fixme", "xxx"]
+            }
+        ],
+        "object-shorthand": ["error", "always"],
+        "operator-assignment": ["error", "always"],
+        "prefer-arrow-callback": [
+            "error",
+            {
+                "allowNamedFunctions": false,
+                "allowUnboundThis": true
+            }
+        ],
+        "prefer-exponentiation-operator": ["error"],
+        "prefer-numeric-literals": ["error"],
+        "prefer-object-has-own": ["error"],
+        "prefer-object-spread": ["error"],
+        "prefer-regex-literals": [
+            "error",
+            {
+                "disallowRedundantWrapping": false
+            }
+        ],
+        "prefer-template": ["error"],
+        "radix": ["error", "as-needed"],
+        "sort-vars": [
+            "error",
+            {
+                "ignoreCase": false
+            }
+        ],
+        "strict": ["error", "safe"],
+        "symbol-description": ["error"],
+        "unicode-bom": ["error", "never"],
+        "vars-on-top": ["error"],
+        "yoda": [
+            "error",
+            "never",
+            {
+                "exceptRange": false,
+                "onlyEquality": false
+            }
+        ],
+        "@stylistic/arrow-parens": ["error", "always"],
+        "@stylistic/arrow-spacing": [
+            "error",
+            {
+                "before": true,
+                "after": true
+            }
+        ],
+        "@stylistic/block-spacing": ["error", "always"],
+        "@stylistic/brace-style": [
+            "error",
+            "1tbs",
+            {
+                "allowSingleLine": false
+            }
+        ],
+        "@stylistic/comma-dangle": ["error", "always-multiline"],
+        "@stylistic/comma-spacing": [
+            "error",
+            {
+                "before": false,
+                "after": true
+            }
+        ],
+        "@stylistic/comma-style": ["error", "last"],
+        "@stylistic/computed-property-spacing": [
+            "error",
+            "never",
+            {
+                "enforceForClassMembers": true
+            }
+        ],
+        "@stylistic/dot-location": ["error", "property"],
+        "@stylistic/eol-last": ["error", "always"],
+        "@stylistic/function-call-spacing": ["error", "never"],
+        "@stylistic/indent": [
+            "error",
+            4,
+            {
+                "SwitchCase": 1,
+                "VariableDeclarator": 1,
+                "outerIIFEBody": 1,
+                "assignmentOperator": 1,
+                "FunctionDeclaration": {
+                    "parameters": 1,
+                    "body": 1,
+                    "returnType": 1
+                },
+                "FunctionExpression": {
+                    "parameters": 1,
+                    "body": 1,
+                    "returnType": 1
+                },
+                "StaticBlock": {
+                    "body": 1
+                },
+                "CallExpression": {
+                    "arguments": 1
+                },
+                "MemberExpression": 1,
+                "ArrayExpression": 1,
+                "ObjectExpression": 1,
+                "ImportDeclaration": 1,
+                "flatTernaryExpressions": false,
+                "offsetTernaryExpressions": false,
+                "ignoredNodes": [],
+                "ignoreComments": false,
+                "tabLength": 4
+            }
+        ],
+        "@stylistic/key-spacing": ["error", {}],
+        "@stylistic/keyword-spacing": [
+            "error",
+            {
+                "before": true,
+                "after": true,
+                "overrides": {}
+            }
+        ],
+        "@stylistic/lines-between-class-members": [
+            "error",
+            "always",
+            {
+                "exceptAfterOverload": true,
+                "exceptAfterSingleLine": false
+            }
+        ],
+        "@stylistic/member-delimiter-style": [
+            "error",
+            {
+                "multiline": {
+                    "delimiter": "semi",
+                    "requireLast": true
+                },
+                "singleline": {
+                    "delimiter": "semi",
+                    "requireLast": false
+                },
+                "multilineDetection": "brackets"
+            }
+        ],
+        "@stylistic/multiline-ternary": ["error", "always-multiline"],
+        "@stylistic/new-parens": ["error", "always"],
+        "@stylistic/no-extra-semi": ["error"],
+        "@stylistic/no-floating-decimal": ["error"],
+        "@stylistic/no-mixed-spaces-and-tabs": ["error"],
+        "@stylistic/no-multi-spaces": [
+            "error",
+            {
+                "ignoreEOLComments": false,
+                "includeTabs": true
+            }
+        ],
+        "@stylistic/no-trailing-spaces": [
+            "error",
+            {
+                "skipBlankLines": false,
+                "ignoreComments": false
+            }
+        ],
+        "@stylistic/no-whitespace-before-property": ["error"],
+        "@stylistic/one-var-declaration-per-line": ["error", "initializations"],
+        "@stylistic/quote-props": ["error", "as-needed"],
+        "@stylistic/quotes": [
+            "error",
+            "double",
+            {
+                "allowTemplateLiterals": "never",
+                "avoidEscape": false,
+                "ignoreStringLiterals": false
+            }
+        ],
+        "@stylistic/rest-spread-spacing": ["error", "never"],
+        "@stylistic/semi": ["error", "always"],
+        "@stylistic/semi-spacing": [
+            "error",
+            {
+                "before": false,
+                "after": true
+            }
+        ],
+        "@stylistic/semi-style": ["error", "last"],
+        "@stylistic/space-before-blocks": ["error", "always"],
+        "@stylistic/space-before-function-paren": [
+            "error",
+            {
+                "anonymous": "always",
+                "named": "never",
+                "asyncArrow": "always"
+            }
+        ],
+        "@stylistic/space-in-parens": ["error", "never"],
+        "@stylistic/space-infix-ops": [
+            "error",
+            {
+                "int32Hint": false,
+                "ignoreOperators": [],
+                "ignoreTypes": false
+            }
+        ],
+        "@stylistic/space-unary-ops": [
+            "error",
+            {
+                "words": true,
+                "nonwords": false
+            }
+        ],
+        "@stylistic/spaced-comment": ["error", "always"],
+        "@stylistic/switch-colon-spacing": [
+            "error",
+            {
+                "before": false,
+                "after": true
+            }
+        ],
+        "@stylistic/template-curly-spacing": ["error", "never"],
+        "@stylistic/template-tag-spacing": ["error", "never"],
+        "@stylistic/type-annotation-spacing": ["error", {}],
+        "@stylistic/type-generic-spacing": [
+            "error",
+            {
+                "before": false,
+                "after": false
+            }
+        ],
+        "@stylistic/type-named-tuple-spacing": ["error"],
+        "@stylistic/yield-star-spacing": ["error", "after"],
+        "unicorn/better-regex": ["error"],
+        "unicorn/consistent-assert": ["error"],
+        "unicorn/consistent-date-clone": ["error"],
+        "unicorn/consistent-empty-array-spread": ["error"],
+        "unicorn/consistent-existence-index-check": ["error"],
+        "unicorn/consistent-template-literal-escape": ["error"],
+        "unicorn/error-message": ["error"],
+        "unicorn/escape-case": ["error", "uppercase"],
+        "unicorn/isolated-functions": [
+            "error",
+            {
+                "functions": ["makeSynchronous", "workerize"],
+                "selectors": [],
+                "comments": ["@isolated"],
+                "overrideGlobals": {}
+            }
+        ],
+        "unicorn/new-for-builtins": ["error"],
+        "unicorn/no-accessor-recursion": ["error"],
+        "unicorn/no-anonymous-default-export": ["error"],
+        "unicorn/no-array-callback-reference": [
+            "error",
+            {
+                "ignore": []
+            }
+        ],
+        "unicorn/no-array-method-this-argument": ["error"],
+        "unicorn/no-array-reverse": [
+            "error",
+            {
+                "allowExpressionStatement": true
+            }
+        ],
+        "unicorn/no-array-sort": [
+            "error",
+            {
+                "allowExpressionStatement": true
+            }
+        ],
+        "unicorn/no-await-in-promise-methods": ["error"],
+        "unicorn/no-console-spaces": ["error"],
+        "unicorn/no-for-each": ["error"],
+        "unicorn/no-hex-escape": ["error"],
+        "unicorn/no-immediate-mutation": [
+            "error",
+            {
+                "checkConditionals": false
+            }
+        ],
+        "unicorn/no-instanceof-builtins": [
+            "error",
+            {
+                "useErrorIsError": false,
+                "strategy": "loose",
+                "include": [],
+                "exclude": []
+            }
+        ],
+        "unicorn/no-invalid-fetch-options": ["error"],
+        "unicorn/no-lonely-if": ["warn"],
+        "unicorn/no-named-default": ["error"],
+        "unicorn/no-negated-condition": ["error"],
+        "unicorn/no-negation-in-equality-check": ["error"],
+        "unicorn/no-nested-ternary": ["error"],
+        "unicorn/no-new-array": ["error"],
+        "unicorn/no-new-buffer": ["error"],
+        "unicorn/no-single-promise-in-promise-methods": ["error"],
+        "unicorn/no-static-only-class": ["error"],
+        "unicorn/no-thenable": ["error"],
+        "unicorn/no-this-assignment": ["error"],
+        "unicorn/no-typeof-undefined": [
+            "error",
+            {
+                "checkGlobalVariables": false
+            }
+        ],
+        "unicorn/no-unnecessary-array-flat-depth": ["error"],
+        "unicorn/no-unnecessary-array-splice-count": ["error"],
+        "unicorn/no-unnecessary-await": ["error"],
+        "unicorn/no-unnecessary-slice-end": ["error"],
+        "unicorn/no-unreadable-iife": ["error"],
+        "unicorn/no-unused-properties": ["error"],
+        "unicorn/no-useless-collection-argument": ["error"],
+        "unicorn/no-useless-error-capture-stack-trace": ["error"],
+        "unicorn/no-useless-fallback-in-spread": ["error"],
+        "unicorn/no-useless-iterator-to-array": ["error"],
+        "unicorn/no-useless-length-check": ["error"],
+        "unicorn/no-useless-promise-resolve-reject": ["error"],
+        "unicorn/no-useless-spread": ["error"],
+        "unicorn/no-useless-switch-case": ["error"],
+        "unicorn/no-useless-undefined": [
+            "error",
+            {
+                "checkArguments": true,
+                "checkArrowFunctionBody": false
+            }
+        ],
+        "unicorn/no-zero-fractions": ["error"],
+        "unicorn/prefer-array-flat": [
+            "error",
+            {
+                "functions": []
+            }
+        ],
+        "unicorn/prefer-array-flat-map": ["error"],
+        "unicorn/prefer-array-index-of": ["error"],
+        "unicorn/prefer-array-some": ["error"],
+        "unicorn/prefer-bigint-literals": ["error"],
+        "unicorn/prefer-blob-reading-methods": ["error"],
+        "unicorn/prefer-class-fields": ["error"],
+        "unicorn/prefer-code-point": ["error"],
+        "unicorn/prefer-date-now": ["error"],
+        "unicorn/prefer-default-parameters": [
+            "error",
+            {
+                "checkFallbackExpressions": true
+            }
+        ],
+        "unicorn/prefer-export-from": [
+            "error",
+            {
+                "checkUsedVariables": true
+            }
+        ],
+        "unicorn/prefer-import-meta-properties": ["error"],
+        "unicorn/prefer-json-parse-buffer": ["error"],
+        "unicorn/prefer-logical-operator-over-ternary": ["error"],
+        "unicorn/prefer-math-min-max": ["error"],
+        "unicorn/prefer-math-trunc": ["error"],
+        "unicorn/prefer-modern-math-apis": ["error"],
+        "unicorn/prefer-module": ["error"],
+        "unicorn/prefer-native-coercion-functions": ["error"],
+        "unicorn/prefer-negative-index": ["error"],
+        "unicorn/prefer-node-protocol": ["error"],
+        "unicorn/prefer-number-properties": [
+            "error",
+            {
+                "checkInfinity": false,
+                "checkNaN": false
+            }
+        ],
+        "unicorn/prefer-object-from-entries": [
+            "error",
+            {
+                "functions": []
+            }
+        ],
+        "unicorn/prefer-prototype-methods": ["error"],
+        "unicorn/prefer-reflect-apply": ["error"],
+        "unicorn/prefer-response-static-json": ["error"],
+        "unicorn/prefer-set-size": ["error"],
+        "unicorn/prefer-single-call": [
+            "error",
+            {
+                "ignore": []
+            }
+        ],
+        "unicorn/prefer-spread": ["error"],
+        "unicorn/prefer-string-raw": ["error"],
+        "unicorn/prefer-string-replace-all": ["error"],
+        "unicorn/prefer-string-slice": ["error"],
+        "unicorn/prefer-string-trim-start-end": ["error"],
+        "unicorn/prefer-structured-clone": [
+            "error",
+            {
+                "functions": []
+            }
+        ],
+        "unicorn/prefer-switch": [
+            "error",
+            {
+                "minimumCases": 3,
+                "emptyDefaultCase": "no-default-comment"
+            }
+        ],
+        "unicorn/prefer-type-error": ["error"],
+        "unicorn/relative-url-style": ["error", "never"],
+        "unicorn/require-array-join-separator": ["error"],
+        "unicorn/require-module-attributes": ["error"],
+        "unicorn/require-module-specifiers": ["error"],
+        "unicorn/require-number-to-fixed-digits-argument": ["error"],
+        "unicorn/switch-case-braces": ["error", "always"],
+        "unicorn/switch-case-break-position": ["error"],
+        "unicorn/text-encoding-identifier-case": [
+            "error",
+            {
+                "withDash": false
+            }
+        ],
+        "unicorn/throw-new-error": ["error"],
+        "marcrock/uppercase-first-class-letter": ["error"],
+        "marcrock/no-newline-if-body-class-empty": ["error"],
+        "marcrock/numeric-separators": ["error"],
+        "seyfert/require-declare": ["error"],
+        "seyfert/no-deep-imports": ["error"],
+        "seyfert/options-use-builders": ["error"],
+        "seyfert/no-hanging-middleware": ["error"],
+        "seyfert/decorator-target": ["error"],
+        "seyfert/required-options-order": ["error"],
+        "seyfert/declare-description": ["error"],
+        "seyfert/context-menu-declare": ["error"],
+        "seyfert/autocomplete-respond": ["error"],
+        "seyfert/decorator-on-command": ["error"],
+        "seyfert/config-default-export": ["error"],
+        "seyfert/i18n-resolve-with-get": ["error"],
+        "seyfert/group-exists": ["error"],
+        "seyfert/no-method-destructure": ["error"]
+    },
+    "linterOptions": {
+        "reportUnusedDisableDirectives": 1
+    },
+    "languageOptions": {
+        "ecmaVersion": 2026,
+        "sourceType": "module",
+        "globals": {},
+        "parserOptions": {
+            "projectService": true,
+            "tsconfigRootDir": ".",
+            "ecmaFeatures": {
+                "jsx": true
+            }
+        }
+    }
+}
