@@ -19,7 +19,7 @@
 
 - `bun run lint` runs `veslint` over `src` with `veslint.config.json`; `bun run lint:fix` applies its fixes.
 - `bun run format` and `bun run format:check` run `oxfmt`, which owns layout and import order.
-- `veslint.config.json` is the resolved form of the former `eslint.config.mjs`. To regenerate it, temporarily install `eslint`, `typescript-eslint`, `@marcrock22/eslintcf` and `@slipher/eslint-plugin`, run `bunx @marcrock22/veslint --print-config src`, and keep the `rules`, `linterOptions` and `languageOptions` sections of its single `configs` entry.
+- `veslint.config.json` is the resolved form of the former `eslint.config.mjs`. To regenerate it, temporarily install `eslint`, `typescript-eslint`, `@marcrock22/eslintcf` and `@slipher/eslint-plugin`, run `bunx @marcrock22/veslint --print-config src`, and keep the `rules`, `linterOptions` and `languageOptions` sections of its single `configs` entry. Then drop the rules set to `0` (this static config inherits no presets that could re-enable them) and write the remaining severities as `"error"` or `"warn"`. `ignores` keeps `src/generated` out of the lint.
 
 ## 🐛 Issues
 
