@@ -1,6 +1,7 @@
 import type { NodeOptions, SearchSources } from "hoshimi";
 import type { PermissionStrings, Locale, LocaleString } from "seyfert";
 import type { CacheAdapterFactory } from "#stelle/classes/modules/adapters/CacheAdapter.js";
+import type { BuiltinCacheAdapterName } from "#stelle/classes/modules/adapters/CacheAdapterFactory.js";
 
 /**
  * The colors configuration interface.
@@ -97,12 +98,12 @@ interface Cache {
      *
      * The adapters are created once, when the database starts, so changing it takes a restart: a config reload doesn't
      * swap the backend of a running bot.
-     * @type {"memory" | "redis" | CacheAdapterFactory}
+     * @type {BuiltinCacheAdapterName | CacheAdapterFactory}
      * @default "memory"
      * @example
      * adapter: <T>(options, client) => new MyCacheAdapter<T>(options, client),
      */
-    adapter: "memory" | "redis" | CacheAdapterFactory;
+    adapter: BuiltinCacheAdapterName | CacheAdapterFactory;
     /**
      * The maximum limit of the cache.
      * @type {number}

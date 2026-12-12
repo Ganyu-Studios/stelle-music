@@ -158,6 +158,11 @@ void test("the configured backend resolves a built-in name or a custom factory",
 
     createCacheAdapterFactory(client)(options);
     assert.deepEqual(calls, [{ options, client }], "a custom factory must receive the collection options and the client");
+
+    assert.throws(
+        (): void => void createCacheAdapterFactory(withAdapter("redus")),
+        /Unknown cache adapter "redus"\. Expected one of: memory, redis/,
+    );
 });
 
 /**

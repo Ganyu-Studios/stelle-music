@@ -2,11 +2,6 @@ import { LimitedCollection } from "seyfert";
 import type { CacheAdapter, CacheAdapterOptions } from "#stelle/classes/modules/adapters/CacheAdapter.js";
 
 /**
- * Options for the in-memory cache adapter.
- */
-export type MemoryCacheOptions = CacheAdapterOptions;
-
-/**
  * The default cache adapter. It keeps values in a bounded, expiring in-memory collection.
  * @template T The collection value type.
  * @class MemoryCacheAdapter
@@ -22,9 +17,9 @@ export class MemoryCacheAdapter<T> implements CacheAdapter<T> {
 
     /**
      * Create an in-memory cache adapter.
-     * @param {MemoryCacheOptions} options The collection limits.
+     * @param {CacheAdapterOptions} options The collection limits.
      */
-    constructor(options: MemoryCacheOptions) {
+    constructor(options: CacheAdapterOptions) {
         this.collection = new LimitedCollection({
             limit: options.limit,
             expire: options.expire,
