@@ -9,7 +9,7 @@
         "hoshimi": "0.6.2-dev-44409975731.0",
         "imagescript": "^4.3.0",
         "meowdb": "^2.2.3",
-        "seyfert": "6.1.0",
+        "seyfert": "^6.1.1-dev-48907975468.0",
         "yunaforseyfert": "^1.2.6",
         "zod": "^4.6.7",
       },
@@ -209,7 +209,7 @@
 
     "readdirp": ["readdirp@4.1.2", "", {}, "sha512-GDhwkLfywWL2s6vEjyhri+eXmfH6j1L7JE27WhqLeYzoh/A3DBaYGEj2H/HFZCn/kMfim73FXxEJTw06WtxQwg=="],
 
-    "seyfert": ["seyfert@6.1.0", "", {}, "sha512-piSGeXs9kiSBSOBrVPbMgLmVSfibA7BMfagRZwH8oLIX5YURUpmLDW9F/AJYhduv/mhlfPzTo1o+gS1nGCJcTg=="],
+    "seyfert": ["seyfert@6.1.1-dev-48907975468.0", "", {}, "sha512-UTgvp+J5DX49YQ5jyHseoD/OAQmk7/AmM98pptK4xQLD94TrLYLgyHiDKye/4p2GFGJjcoNfRiOOYoNm7KBtPA=="],
 
     "string-argv": ["string-argv@0.4.0", "", {}, "sha512-UOtaksJ3SK3KLHba2i9I27fvuZNfBlImDP5wKsCOxCDMRDNxlipCe8rmnUAaDpqlQ93upnA0SzF2pjWhttozSA=="],
 
