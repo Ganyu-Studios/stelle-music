@@ -14,7 +14,7 @@
         "zod": "^4.6.7",
       },
       "devDependencies": {
-        "@marcrock22/veslint": "^0.50.0",
+        "@marcrock22/veslint": "^0.51.0",
         "@types/bun": "1.4.5",
         "@typescript/native": "npm:typescript@^7.0.2",
         "husky": "^9.1.7",
@@ -31,15 +31,15 @@
     "@prisma/client",
   ],
   "packages": {
-    "@marcrock22/veslint": ["@marcrock22/veslint@0.50.0", "", { "optionalDependencies": { "@marcrock22/veslint-darwin-arm64": "0.50.0", "@marcrock22/veslint-darwin-x64": "0.50.0", "@marcrock22/veslint-linux-x64": "0.50.0", "@marcrock22/veslint-win32-x64": "0.50.0" }, "bin": { "veslint": "bin/veslint.js" } }, "sha512-QHJNxxqcw06B09In0WoFATYCsj6vBwwb07EFyqiQ96PHChas5osoiwtjmejC37uKPMrKf0ExO6xtNXu/hBSwUg=="],
+    "@marcrock22/veslint": ["@marcrock22/veslint@0.51.0", "", { "optionalDependencies": { "@marcrock22/veslint-darwin-arm64": "0.51.0", "@marcrock22/veslint-darwin-x64": "0.51.0", "@marcrock22/veslint-linux-x64": "0.51.0", "@marcrock22/veslint-win32-x64": "0.51.0" }, "bin": { "veslint": "bin/veslint.js" } }, "sha512-UlxrjGvVg0pFLkPTQXKJY/lE7IwIOYWIe9e8a8RJ+oSnCx67bzxxDXwo6cl/Srcp6cObpP2I3NO6rivj/Saojw=="],
 
-    "@marcrock22/veslint-darwin-arm64": ["@marcrock22/veslint-darwin-arm64@0.50.0", "", { "dependencies": { "@typescript/typescript-darwin-arm64": "7.1.0-beta" }, "os": "darwin", "cpu": "arm64" }, "sha512-s+HiA+ZUpm6Gq1+QYodsn9mGhfoLQO9X5PHbRQpC22w64mSncQAS+UoA7YkzkpIKshGpGypw5GhUkhBL1KoFag=="],
+    "@marcrock22/veslint-darwin-arm64": ["@marcrock22/veslint-darwin-arm64@0.51.0", "", { "dependencies": { "@typescript/typescript-darwin-arm64": "7.1.0-beta" }, "os": "darwin", "cpu": "arm64" }, "sha512-DTu2YdFIXvP4gGHDQFso8zUkgPMRGcNRnproGVDMJODk8Ugx/tYRkOgdgP49AWJpp4LIpBxKlNhsPA3nANLsDQ=="],
 
-    "@marcrock22/veslint-darwin-x64": ["@marcrock22/veslint-darwin-x64@0.50.0", "", { "dependencies": { "@typescript/typescript-darwin-x64": "7.1.0-beta" }, "os": "darwin", "cpu": "x64" }, "sha512-1uCwtZcDu92D1nRvyXzOp9ygSf9H3r8SWwYMBggabwufSNUW06g8HW6h+4ON8YSZjicUx4sH2QF15McXBqS/Gw=="],
+    "@marcrock22/veslint-darwin-x64": ["@marcrock22/veslint-darwin-x64@0.51.0", "", { "dependencies": { "@typescript/typescript-darwin-x64": "7.1.0-beta" }, "os": "darwin", "cpu": "x64" }, "sha512-znfNu3D14Tybrow16X4TQm3FOelm7zeAJ68WaWO2EaDmqyVmZibn/wTlPoO8ZZuIGDYkbp3T7Y05MJkgDg7wHw=="],
 
-    "@marcrock22/veslint-linux-x64": ["@marcrock22/veslint-linux-x64@0.50.0", "", { "dependencies": { "@typescript/typescript-linux-x64": "7.1.0-beta" }, "os": "linux", "cpu": "x64", "libc": "glibc" }, "sha512-cwq26kkpxOvvPUGB6XWtquUylqG5tMgwVhGl/YoAxdvAdGQamBtFjz0/GbBRwnmTHcEJR/OWbVnoxfparfgcWw=="],
+    "@marcrock22/veslint-linux-x64": ["@marcrock22/veslint-linux-x64@0.51.0", "", { "dependencies": { "@typescript/typescript-linux-x64": "7.1.0-beta" }, "os": "linux", "cpu": "x64", "libc": "glibc" }, "sha512-gHWi4DBAM5NELe5dnlCSN95m/E5c8y1mVg9G6Q9OmDiyjls8yY8eYBoIQXJR2XtnHNVToG7s8IneO7avAVYpVQ=="],
 
-    "@marcrock22/veslint-win32-x64": ["@marcrock22/veslint-win32-x64@0.50.0", "", { "dependencies": { "@typescript/typescript-win32-x64": "7.1.0-beta" }, "os": "win32", "cpu": "x64" }, "sha512-avF7ifAdaIqa9fFFieUVaWzIJxyoaECF/d5Tvd1Ib3PbMZHr6lEVeV/7k6yzO1z4pHytliH572f7ddzLe6ducg=="],
+    "@marcrock22/veslint-win32-x64": ["@marcrock22/veslint-win32-x64@0.51.0", "", { "dependencies": { "@typescript/typescript-win32-x64": "7.1.0-beta" }, "os": "win32", "cpu": "x64" }, "sha512-Hf/VrXl7dVcUyzJrkxU3s9YBm3ODvI4M2AQMgFQtbkx/NNCuwBXu61EA2vDnzcu/6wL71Xh74wx5iIQT02Cb1A=="],
 
     "@oxfmt/binding-android-arm-eabi": ["@oxfmt/binding-android-arm-eabi@0.82.0", "", { "os": "android", "cpu": "arm" }, "sha512-VCKu4THx21RKLm6GskANVuZq3TMq9d6FPtGMlZuVKKmCt/J2qJmhULkHZ04c7OdcddxgnuxZRiXI9IkrzWKotA=="],
 

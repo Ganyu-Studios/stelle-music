@@ -66,7 +66,7 @@
         "zod": "^4.6.7"
     },
     "devDependencies": {
-        "@marcrock22/veslint": "^0.50.0",
+        "@marcrock22/veslint": "^0.51.0",
         "@types/bun": "1.4.5",
         "@typescript/native": "npm:typescript@^7.0.2",
         "husky": "^9.1.7",

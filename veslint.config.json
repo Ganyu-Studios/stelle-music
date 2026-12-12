@@ -1,4 +1,5 @@
 {
+    "$schema": "./node_modules/@marcrock22/veslint/schema.json",
     "ignores": ["**/node_modules/**", "**/generated/**"],
     "rules": {
         "constructor-super": [2],
