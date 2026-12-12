@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unnecessary-condition -- assert.equal/deepEqual type predicates narrow types that are already known; the runtime assertions are the point. */
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
@@ -28,7 +29,7 @@ interface FakePlayer {
  * @returns {FakePlayer} The fake player.
  */
 function fakePlayer(connected: boolean): FakePlayer {
-    const store: Map<string, unknown> = new Map();
+    const store = new Map<string, unknown>();
     const player: FakePlayer = {
         guildId: "guild-1",
         connected,
@@ -136,7 +137,9 @@ async function runListener(options: HarnessOptions = {}): Promise<{ applied: boo
 
     const client = {
         botId,
-        debug: (): void => {},
+        debug: (): void => {
+            // Tests do not log.
+        },
         manager: {
             getPlayer: (): FakePlayer | undefined => (hasPlayer ? player : undefined),
         },
@@ -162,40 +165,40 @@ async function runListener(options: HarnessOptions = {}): Promise<{ applied: boo
     return { applied, pending: player.data.store.get("pendingUnsuppress") };
 }
 
-test("stage: defers the unsuppress when the bot lands in a stage channel", async (): Promise<void> => {
+void test("stage: defers the unsuppress when the bot lands in a stage channel", async (): Promise<void> => {
     // Raising it here would race the node's voice handshake; the player update event raises it instead.
     assert.deepEqual(await runListener(), { applied: [], pending: true });
 });
 
-test("stage: defers even while the node is still connecting", async (): Promise<void> => {
+void test("stage: defers even while the node is still connecting", async (): Promise<void> => {
     assert.deepEqual(await runListener({ connected: false }), { applied: [], pending: true });
 });
 
-test("stage: leaves a bot that lands unsuppressed alone", async (): Promise<void> => {
+void test("stage: leaves a bot that lands unsuppressed alone", async (): Promise<void> => {
     assert.deepEqual(await runListener({ suppress: false }), { applied: [], pending: undefined });
 });
 
-test("stage: ignores regular voice channels", async (): Promise<void> => {
+void test("stage: ignores regular voice channels", async (): Promise<void> => {
     assert.deepEqual(await runListener({ isStage: false }), { applied: [], pending: undefined });
 });
 
-test("stage: ignores other members joining the stage", async (): Promise<void> => {
+void test("stage: ignores other members joining the stage", async (): Promise<void> => {
     assert.deepEqual(await runListener({ userId: "human-1" }), { applied: [], pending: undefined });
 });
 
-test("stage: ignores the bot while the guild has no player", async (): Promise<void> => {
+void test("stage: ignores the bot while the guild has no player", async (): Promise<void> => {
     assert.deepEqual(await runListener({ hasPlayer: false }), { applied: [], pending: undefined });
 });
 
-test("stage: ignores the bot leaving voice", async (): Promise<void> => {
+void test("stage: ignores the bot leaving voice", async (): Promise<void> => {
     assert.deepEqual(await runListener({ channelId: null, oldChannelId: "stage-1" }), { applied: [], pending: undefined });
 });
 
-test("stage: respects an in-place suppression (moderator action)", async (): Promise<void> => {
+void test("stage: respects an in-place suppression (moderator action)", async (): Promise<void> => {
     assert.deepEqual(await runListener({ channelId: "stage-1", oldChannelId: "stage-1" }), { applied: [], pending: undefined });
 });
 
-test("stage: swallows a failed channel fetch", async (): Promise<void> => {
+void test("stage: swallows a failed channel fetch", async (): Promise<void> => {
     assert.deepEqual(await runListener({ channelFails: true }), { applied: [], pending: undefined });
 });
 
@@ -218,7 +221,7 @@ function suppressClient(reject: boolean = false): { client: never; calls: [strin
     return { client, calls };
 }
 
-test("release: raises a deferred bot once the node reports the connection up", async (): Promise<void> => {
+void test("release: raises a deferred bot once the node reports the connection up", async (): Promise<void> => {
     const { client, calls } = suppressClient();
     const player: FakePlayer = fakePlayer(true);
     player.data.set("pendingUnsuppress", true);
@@ -230,7 +233,7 @@ test("release: raises a deferred bot once the node reports the connection up", a
     assert.equal(player.data.store.has("pendingUnsuppress"), false);
 });
 
-test("release: waits while the node still reports the connection down", async (): Promise<void> => {
+void test("release: waits while the node still reports the connection down", async (): Promise<void> => {
     const { client, calls } = suppressClient();
     const player: FakePlayer = fakePlayer(false);
     player.data.set("pendingUnsuppress", true);
@@ -241,7 +244,7 @@ test("release: waits while the node still reports the connection down", async ()
     assert.equal(player.data.store.get("pendingUnsuppress"), true, "the unsuppress must stay pending");
 });
 
-test("release: does nothing without a pending unsuppress", async (): Promise<void> => {
+void test("release: does nothing without a pending unsuppress", async (): Promise<void> => {
     const { client, calls } = suppressClient();
 
     await releaseUnsuppress(client, fakePlayer(true) as never);
@@ -249,7 +252,7 @@ test("release: does nothing without a pending unsuppress", async (): Promise<voi
     assert.deepEqual(calls, []);
 });
 
-test("release: swallows a failed unsuppress request", async (): Promise<void> => {
+void test("release: swallows a failed unsuppress request", async (): Promise<void> => {
     const { client, calls } = suppressClient(true);
     const player: FakePlayer = fakePlayer(true);
     player.data.set("pendingUnsuppress", true);
@@ -285,14 +288,14 @@ async function runJoin(connected: boolean): Promise<{ applied: boolean[]; player
     return { applied, player };
 }
 
-test("join: raises a suppressed bot right away when its connection is already up", async (): Promise<void> => {
+void test("join: raises a suppressed bot right away when its connection is already up", async (): Promise<void> => {
     const { applied, player } = await runJoin(true);
 
     assert.deepEqual(applied, [false]);
     assert.equal(player.connects, 0, "an already-connected player must not reconnect");
 });
 
-test("join: defers the unsuppress when the call only now starts the connection", async (): Promise<void> => {
+void test("join: defers the unsuppress when the call only now starts the connection", async (): Promise<void> => {
     const { applied, player } = await runJoin(false);
 
     assert.deepEqual(applied, []);

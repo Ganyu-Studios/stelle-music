@@ -8,7 +8,7 @@ const { PlayerOps } = await import("#stelle/utils/functions/manager/player.js");
  * @returns {{ player: never; store: Map<string, unknown> }} The fake player and its backing store.
  */
 function fakePlayer(): { player: never; store: Map<string, unknown> } {
-    const store: Map<string, unknown> = new Map();
+    const store = new Map<string, unknown>();
     const player = {
         data: {
             get: (key: string): unknown => store.get(key),
@@ -27,14 +27,14 @@ function fakePlayer(): { player: never; store: Map<string, unknown> } {
  */
 const track = (encoded: string): never => ({ encoded }) as never;
 
-test("claimStart: announces a new track and remembers it", async (): Promise<void> => {
+void test("claimStart: announces a new track and remembers it", async (): Promise<void> => {
     const { player, store } = fakePlayer();
 
     assert.equal(await PlayerOps.claimStart(player, track("a")), true);
     assert.equal(store.get("announcedTrack"), "a");
 });
 
-test("claimStart: rejects a repeated start of the still-playing track", async (): Promise<void> => {
+void test("claimStart: rejects a repeated start of the still-playing track", async (): Promise<void> => {
     const { player } = fakePlayer();
 
     await PlayerOps.claimStart(player, track("a"));
@@ -42,7 +42,7 @@ test("claimStart: rejects a repeated start of the still-playing track", async ()
     assert.equal(await PlayerOps.claimStart(player, track("a")), false, "a voice-reconnect re-send must not re-announce");
 });
 
-test("claimStart: announces a different track", async (): Promise<void> => {
+void test("claimStart: announces a different track", async (): Promise<void> => {
     const { player, store } = fakePlayer();
 
     await PlayerOps.claimStart(player, track("a"));
@@ -51,7 +51,7 @@ test("claimStart: announces a different track", async (): Promise<void> => {
     assert.equal(store.get("announcedTrack"), "b");
 });
 
-test("claimStart: announces the same track again once its end cleared the claim (loop)", async (): Promise<void> => {
+void test("claimStart: announces the same track again once its end cleared the claim (loop)", async (): Promise<void> => {
     const { player, store } = fakePlayer();
 
     await PlayerOps.claimStart(player, track("a"));
@@ -60,7 +60,7 @@ test("claimStart: announces the same track again once its end cleared the claim 
     assert.equal(await PlayerOps.claimStart(player, track("a")), true);
 });
 
-test("claimStart: rejects the re-send after a restart restored the claim from the session", async (): Promise<void> => {
+void test("claimStart: rejects the re-send after a restart restored the claim from the session", async (): Promise<void> => {
     const { player, store } = fakePlayer();
     store.set("announcedTrack", "a"); // what resumeListener restores
 

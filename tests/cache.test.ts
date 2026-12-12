@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unnecessary-condition -- assert.equal/deepEqual type predicates narrow types that are already known; the runtime assertions are the point. */
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type {
@@ -48,26 +49,27 @@ const config = {
 
 cacheAdapterContract("memory adapter", <T>(options: CacheAdapterOptions) => new MemoryCacheAdapter<T>(options));
 
-test("the cache accepts an asynchronous adapter", async (): Promise<void> => {
+void test("the cache accepts an asynchronous adapter", async (): Promise<void> => {
     const createAsyncAdapter = <T>(options: { limit: number; expire: number; namespace: string }) => {
         const memory = new MemoryCacheAdapter<T>(options);
 
         const adapter: CacheAdapter<T> = {
-            async get(key: string): Promise<T | undefined> {
-                return memory.get(key);
+            get(key: string): Promise<T | undefined> {
+                return Promise.resolve(memory.get(key));
             },
-            async set(key: string, value: T): Promise<CacheAdapter<T>> {
+            set(key: string, value: T): Promise<CacheAdapter<T>> {
                 memory.set(key, value);
-                return adapter;
+                return Promise.resolve(adapter);
             },
-            async delete(key: string): Promise<boolean> {
-                return memory.delete(key);
+            delete(key: string): Promise<boolean> {
+                return Promise.resolve(memory.delete(key));
             },
-            async has(key: string): Promise<boolean> {
-                return memory.has(key);
+            has(key: string): Promise<boolean> {
+                return Promise.resolve(memory.has(key));
             },
-            async clear(): Promise<void> {
+            clear(): Promise<void> {
                 memory.clear();
+                return Promise.resolve();
             },
         };
 
@@ -89,29 +91,30 @@ function fakeRedis(): { redis: never; values: Map<string, string>; sets: { key: 
     const values = new Map<string, string>();
     const sets: { key: string; ttl: number }[] = [];
     const redis = {
-        async get(key: string): Promise<string | null> {
-            return values.get(key) ?? null;
+        get(key: string): Promise<string | null> {
+            return Promise.resolve(values.get(key) ?? null);
         },
-        async set(key: string, value: string, _ex: "EX", seconds: number): Promise<void> {
+        set(key: string, value: string, _ex: "EX", seconds: number): Promise<void> {
             values.set(key, value);
             sets.push({ key, ttl: seconds });
+            return Promise.resolve();
         },
-        async del(...keys: string[]): Promise<number> {
-            return keys.filter((key) => values.delete(key)).length;
+        del(...keys: string[]): Promise<number> {
+            return Promise.resolve(keys.filter((key) => values.delete(key)).length);
         },
-        async exists(key: string): Promise<boolean> {
-            return values.has(key);
+        exists(key: string): Promise<boolean> {
+            return Promise.resolve(values.has(key));
         },
-        async scan(_cursor: string, _match: "MATCH", pattern: string): Promise<[string, string[]]> {
+        scan(_cursor: string, _match: "MATCH", pattern: string): Promise<[string, string[]]> {
             const prefix = pattern.slice(0, -1);
-            return ["0", [...values.keys()].filter((key) => key.startsWith(prefix))];
+            return Promise.resolve(["0", [...values.keys()].filter((key) => key.startsWith(prefix))]);
         },
     };
 
     return { redis: redis as never, values, sets };
 }
 
-test("the Redis adapter scopes keys and applies its TTL", async (): Promise<void> => {
+void test("the Redis adapter scopes keys and applies its TTL", async (): Promise<void> => {
     const { redis, sets } = fakeRedis();
     const adapter = new RedisCacheAdapter<{ value: string }>(redis, {
         limit: 5,
@@ -129,7 +132,7 @@ test("the Redis adapter scopes keys and applies its TTL", async (): Promise<void
 
 cacheAdapterContract("Redis adapter", redisFactory());
 
-test("the Redis adapter treats an undecodable entry (the older JSON encoding) as a miss", async (): Promise<void> => {
+void test("the Redis adapter treats an undecodable entry (the older JSON encoding) as a miss", async (): Promise<void> => {
     const { redis, values } = fakeRedis();
     const adapter = new RedisCacheAdapter<{ value: string }>(redis, { limit: 5, expire: 1_500, namespace: "test" });
 
@@ -138,7 +141,7 @@ test("the Redis adapter treats an undecodable entry (the older JSON encoding) as
     assert.equal(await adapter.get("legacy"), undefined);
 });
 
-test("the configured backend resolves a built-in name or a custom factory", (): void => {
+void test("the configured backend resolves a built-in name or a custom factory", (): void => {
     const { redis } = fakeRedis();
     const options: CacheAdapterOptions = { limit: 5, expire: 1_500, namespace: "test" };
     const withAdapter = (adapter: unknown): never => ({ config: { cache: { adapter } }, redis }) as never;
@@ -201,7 +204,7 @@ function countingModel(value: unknown): { model: { findUnique: () => Promise<unk
     };
 }
 
-test("a guild scalar (locale) negatively caches an absent record", async (): Promise<void> => {
+void test("a guild scalar (locale) negatively caches an absent record", async (): Promise<void> => {
     const { model, state } = countingModel(null);
     const locales = new LocaleController(...fakeDeps({ guildLocale: model }));
 
@@ -210,7 +213,7 @@ test("a guild scalar (locale) negatively caches an absent record", async (): Pro
     assert.equal(state.calls, 1, "the second read must hit the negatively-cached null, not the database");
 });
 
-test("a guild scalar (prefix) negatively caches an absent record", async (): Promise<void> => {
+void test("a guild scalar (prefix) negatively caches an absent record", async (): Promise<void> => {
     const { model, state } = countingModel(null);
     const prefixes = new PrefixController(...fakeDeps({ guildPrefix: model }));
 
@@ -219,7 +222,7 @@ test("a guild scalar (prefix) negatively caches an absent record", async (): Pro
     assert.equal(state.calls, 1, "the second read must hit the negatively-cached null, not the database");
 });
 
-test("a guild scalar (player) negatively caches an absent record", async (): Promise<void> => {
+void test("a guild scalar (player) negatively caches an absent record", async (): Promise<void> => {
     const { model, state } = countingModel(null);
     const players = new PlayerController(...fakeDeps({ guildPlayer: model }));
 
@@ -229,7 +232,7 @@ test("a guild scalar (player) negatively caches an absent record", async (): Pro
     assert.equal(state.calls, 1, "the second read must hit the negatively-cached null, not the database");
 });
 
-test("a guild scalar (locale) still caches a present record", async (): Promise<void> => {
+void test("a guild scalar (locale) still caches a present record", async (): Promise<void> => {
     const { model, state } = countingModel({ id: "1", guildId: "guild-1", locale: "es-419" });
     const locales = new LocaleController(...fakeDeps({ guildLocale: model }));
 
@@ -238,7 +241,7 @@ test("a guild scalar (locale) still caches a present record", async (): Promise<
     assert.equal(state.calls, 1, "the second read must hit the positive cache, not the database");
 });
 
-test("the global playlist collection caches a present record by playlist id", async (): Promise<void> => {
+void test("the global playlist collection caches a present record by playlist id", async (): Promise<void> => {
     const { model, state } = countingModel({ playlistId: "pl-1", userId: "user-1", public: false });
     const playlist = new PlaylistController(...fakeDeps({ userPlaylist: model }));
 
@@ -247,7 +250,7 @@ test("the global playlist collection caches a present record by playlist id", as
     assert.equal(state.calls, 1, "the second read must hit the positive cache, not the database");
 });
 
-test("every guild config is actually cached on the Redis adapter", async (): Promise<void> => {
+void test("every guild config is actually cached on the Redis adapter", async (): Promise<void> => {
     const record = { id: "1", guildId: "guild-1", locale: "es-419", prefix: "!", defaultVolume: 80, searchPlatform: "ytsearch" };
     const controllers = [
         ["locale", LocaleController, "guildLocale"],
@@ -266,7 +269,7 @@ test("every guild config is actually cached on the Redis adapter", async (): Pro
     }
 });
 
-test("writes to different configs of one guild don't clobber each other on the Redis adapter", async (): Promise<void> => {
+void test("writes to different configs of one guild don't clobber each other on the Redis adapter", async (): Promise<void> => {
     const { model, state } = countingModel(null);
     const createAdapter = redisFactory();
     const [prisma, cache, client] = fakeDeps(
@@ -290,7 +293,7 @@ test("writes to different configs of one guild don't clobber each other on the R
     assert.equal(state.calls, 0, "both writes must land in the cache, so neither read reaches the database");
 });
 
-test("a cached playlist keeps its Date fields on the Redis adapter", async (): Promise<void> => {
+void test("a cached playlist keeps its Date fields on the Redis adapter", async (): Promise<void> => {
     const createdAt = new Date("2026-01-01T00:00:00.000Z");
     const { model, state } = countingModel({ playlistId: "pl-1", userId: "user-1", public: false, createdAt, tracks: [] });
     const playlist = new PlaylistController(...fakeDeps({ userPlaylist: model }, redisFactory()));
@@ -302,7 +305,7 @@ test("a cached playlist keeps its Date fields on the Redis adapter", async (): P
     assert.ok(cached?.createdAt instanceof Date, "createdAt must come back as a Date, not an ISO string");
 });
 
-test("the global playlist collection does NOT negatively cache an absent record", async (): Promise<void> => {
+void test("the global playlist collection does NOT negatively cache an absent record", async (): Promise<void> => {
     const { model, state } = countingModel(null);
     const playlist = new PlaylistController(...fakeDeps({ userPlaylist: model }));
 
@@ -322,13 +325,16 @@ function deferredModel(): { model: { findUnique: () => Promise<unknown> }; pendi
 
     return {
         model: {
-            findUnique: (): Promise<unknown> => new Promise((resolve): void => void pending.push(resolve)),
+            findUnique: (): Promise<unknown> =>
+                new Promise((resolve): void => {
+                    void pending.push(resolve);
+                }),
         },
         pending,
     };
 }
 
-test("a read in flight during a write doesn't cache the stale row it read", async (): Promise<void> => {
+void test("a read in flight during a write doesn't cache the stale row it read", async (): Promise<void> => {
     const { model, pending } = deferredModel();
     const fresh = { id: "1", guildId: "guild-1", defaultVolume: 20, searchPlatform: "spsearch" };
     const players = new PlayerController(
@@ -345,7 +351,7 @@ test("a read in flight during a write doesn't cache the stale row it read", asyn
     assert.equal(pending.length, 0, "the retry must be served by the cache, not re-query");
 });
 
-test("a read in flight during a delete doesn't re-cache the deleted row", async (): Promise<void> => {
+void test("a read in flight during a delete doesn't re-cache the deleted row", async (): Promise<void> => {
     const { model, pending } = deferredModel();
     const row = { playlistId: "pl-1", userId: "user-1", public: false };
     const playlist = new PlaylistController(
@@ -357,20 +363,22 @@ test("a read in flight during a delete doesn't re-cache the deleted row", async 
     pending.shift()?.(row);
 
     // The evict leaves the key empty, so the retry re-queries and sees the row gone.
-    await new Promise((resolve): void => void setImmediate(resolve));
+    await new Promise((resolve): void => {
+        setImmediate(resolve);
+    });
     assert.equal(pending.length, 1, "the retry must re-query after the evict");
     pending.shift()?.(null);
 
     assert.equal(await read, null, "the read must retry and see the row gone");
 });
 
-test("a delete of an already-missing row (P2025) still evicts the cached entry", async (): Promise<void> => {
+void test("a delete of an already-missing row (P2025) still evicts the cached entry", async (): Promise<void> => {
     const rows: unknown[] = [{ playlistId: "pl-1", userId: "user-1", public: false }, null];
     const playlist = new PlaylistController(
         ...fakeDeps({
             userPlaylist: {
                 findUnique: (): Promise<unknown> => Promise.resolve(rows.shift()),
-                delete: (): Promise<unknown> => Promise.reject({ code: "P2025" }),
+                delete: (): Promise<unknown> => Promise.reject(Object.assign(new Error("record not found"), { code: "P2025" })),
             },
         }),
     );
@@ -382,7 +390,7 @@ test("a delete of an already-missing row (P2025) still evicts the cached entry",
     assert.equal(await playlist.get("pl-1", "user-1"), null, "the cached row must be evicted, not served until it expires");
 });
 
-test("a failed delete (not P2025) rethrows and keeps the cached entry", async (): Promise<void> => {
+void test("a failed delete (not P2025) rethrows and keeps the cached entry", async (): Promise<void> => {
     const { model, state } = countingModel({ playlistId: "pl-1", userId: "user-1", public: false });
     const playlist = new PlaylistController(
         ...fakeDeps({ userPlaylist: { ...model, delete: (): Promise<unknown> => Promise.reject(new Error("timeout")) } }),
@@ -395,7 +403,7 @@ test("a failed delete (not P2025) rethrows and keeps the cached entry", async ()
     assert.equal(state.calls, 1, "the row still exists, so the cache must keep serving it");
 });
 
-test("a playlist read returns a clone, so mutating it can't poison the cache", async (): Promise<void> => {
+void test("a playlist read returns a clone, so mutating it can't poison the cache", async (): Promise<void> => {
     const { model } = countingModel({ playlistId: "pl-1", userId: "user-1", public: false, tracks: [] });
     const playlist = new PlaylistController(...fakeDeps({ userPlaylist: model }));
 

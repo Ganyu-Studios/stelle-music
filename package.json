@@ -31,8 +31,8 @@
         "test": "bun test tests/",
         "start": "bun src/index.ts",
         "dev": "bun src/index.ts --debug --dev",
-        "lint": "veslint src --config veslint.config.json",
-        "lint:fix": "veslint src --config veslint.config.json --fix",
+        "lint": "veslint src tests --config veslint.config.json",
+        "lint:fix": "veslint src tests --config veslint.config.json --fix",
         "format": "oxfmt",
         "format:check": "oxfmt --check",
         "db:generate": "bunx --bun prisma generate",
@@ -41,7 +41,7 @@
         "prepare": "husky"
     },
     "lint-staged": {
-        "src/**/*.{ts,tsx,mts,cts}": [
+        "{src,tests}/**/*.{ts,tsx,mts,cts}": [
             "veslint --config veslint.config.json --fix",
             "oxfmt"
         ],

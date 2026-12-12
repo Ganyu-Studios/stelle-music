@@ -4,7 +4,7 @@ import { test } from "node:test";
 // `utils.ts` imports only node builtins and types, so (like the selection/seek tests) it needs no env stubbing.
 import { UtilsOps } from "#stelle/utils/functions/internal/utils.js";
 
-test("compares primitives", () => {
+void test("compares primitives", () => {
     assert.equal(UtilsOps.deepEqual(1, 1), true);
     assert.equal(UtilsOps.deepEqual("a", "a"), true);
     assert.equal(UtilsOps.deepEqual(1, 2), false);
@@ -12,12 +12,12 @@ test("compares primitives", () => {
     assert.equal(UtilsOps.deepEqual(null, null), true);
 });
 
-test("matches nested objects regardless of key order", () => {
+void test("matches nested objects regardless of key order", () => {
     assert.equal(UtilsOps.deepEqual({ a: 1, b: { c: 2, d: 3 } }, { b: { d: 3, c: 2 }, a: 1 }), true);
     assert.equal(UtilsOps.deepEqual({ a: 1, b: 2 }, { a: 1, b: 3 }), false);
 });
 
-test("compares arrays in order", () => {
+void test("compares arrays in order", () => {
     assert.equal(UtilsOps.deepEqual([1, 2, 3], [1, 2, 3]), true);
     assert.equal(UtilsOps.deepEqual([1, 2, 3], [3, 2, 1]), false);
     assert.equal(UtilsOps.deepEqual([1, 2], [1, 2, 3]), false);
@@ -25,7 +25,7 @@ test("compares arrays in order", () => {
     assert.equal(UtilsOps.deepEqual([1], { 0: 1 }), false);
 });
 
-test("treats undefined-valued keys as absent (JSON semantics)", () => {
+void test("treats undefined-valued keys as absent (JSON semantics)", () => {
     // The stored session (JSON.parse) drops undefined fields; the freshly built one keeps them as own keys.
     assert.equal(UtilsOps.deepEqual({ id: "1", messageId: undefined }, { id: "1" }), true);
     assert.equal(UtilsOps.deepEqual({ id: "1" }, { id: "1", messageId: undefined }), true);
@@ -33,10 +33,10 @@ test("treats undefined-valued keys as absent (JSON semantics)", () => {
     assert.equal(UtilsOps.deepEqual({ id: "1", messageId: "x" }, { id: "1" }), false);
 });
 
-test("gates a session write: position-only change reads equal, real change does not", () => {
-    const base = { voiceId: "v", textId: "t", loop: 0, is247: false, lastPosition: 1000, position: 1000 };
+void test("gates a session write: position-only change reads equal, real change does not", () => {
+    const base = { voiceId: "v", textId: "t", loop: 0, is247: false, lastPosition: 1_000, position: 1_000 };
     const omitPos = (s: typeof base) => UtilsOps.omit(s, ["lastPosition", "position"] as const);
 
-    assert.equal(UtilsOps.deepEqual(omitPos(base), omitPos({ ...base, lastPosition: 5000, position: 5000 })), true);
-    assert.equal(UtilsOps.deepEqual(omitPos(base), omitPos({ ...base, loop: 1, lastPosition: 5000, position: 5000 })), false);
+    assert.equal(UtilsOps.deepEqual(omitPos(base), omitPos({ ...base, lastPosition: 5_000, position: 5_000 })), true);
+    assert.equal(UtilsOps.deepEqual(omitPos(base), omitPos({ ...base, loop: 1, lastPosition: 5_000, position: 5_000 })), false);
 });

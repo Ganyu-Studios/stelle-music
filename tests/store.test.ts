@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unnecessary-condition -- assert.equal/deepEqual type predicates narrow types that are already known; the runtime assertions are the point. */
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { RedisClient } from "bun";
@@ -26,24 +27,25 @@ function createFakeRedis(seed: Record<string, string>, pageSize: number = 2) {
     const fake = {
         keys: (): string[] => [...store.keys()],
         calls,
-        async get(key: string): Promise<string | null> {
-            return store.get(key) ?? null;
+        get(key: string): Promise<string | null> {
+            return Promise.resolve(store.get(key) ?? null);
         },
-        async set(key: string, value: string): Promise<void> {
+        set(key: string, value: string): Promise<void> {
             store.set(key, value);
+            return Promise.resolve();
         },
-        async del(...keys: string[]): Promise<number> {
+        del(...keys: string[]): Promise<number> {
             calls.push(`del:${keys.length}`);
 
-            return keys.filter((key): boolean => store.delete(key)).length;
+            return Promise.resolve(keys.filter((key): boolean => store.delete(key)).length);
         },
-        async exists(key: string): Promise<boolean> {
-            return store.has(key);
+        exists(key: string): Promise<boolean> {
+            return Promise.resolve(store.has(key));
         },
-        async flushall(): Promise<void> {
-            throw new Error("flushall must not be reachable: it would wipe keys this store does not own.");
+        flushall(): Promise<void> {
+            return Promise.reject(new Error("flushall must not be reachable: it would wipe keys this store does not own."));
         },
-        async scan(cursor: string, _match: "MATCH", match: string): Promise<[string, string[]]> {
+        scan(cursor: string, _match: "MATCH", match: string): Promise<[string, string[]]> {
             if (cursor === "0") {
                 const pattern = new RegExp(
                     `^${match
@@ -58,14 +60,14 @@ function createFakeRedis(seed: Record<string, string>, pageSize: number = 2) {
             const start: number = Number(cursor);
             const end: number = start + pageSize;
 
-            return [end >= snapshot.length ? "0" : String(end), snapshot.slice(start, end)];
+            return Promise.resolve([end >= snapshot.length ? "0" : String(end), snapshot.slice(start, end)]);
         },
     };
 
     return fake;
 }
 
-test("clear only removes keys in the store's namespace", async () => {
+void test("clear only removes keys in the store's namespace", async () => {
     const fake = createFakeRedis({
         "stellequeue:111": "{}",
         "stellequeue:222": "{}",
@@ -80,10 +82,10 @@ test("clear only removes keys in the store's namespace", async () => {
 
     await store.clear();
 
-    assert.deepEqual(fake.keys().sort(), ["internal:444", "session:555", "unrelated"]);
+    assert.deepEqual(fake.keys().toSorted(), ["internal:444", "session:555", "unrelated"]);
 });
 
-test("clear deletes in batches instead of one round-trip per key", async () => {
+void test("clear deletes in batches instead of one round-trip per key", async () => {
     const seed: Record<string, string> = {};
     for (let index = 0; index < 5; index++) seed[`stellequeue:${index}`] = "{}";
 
@@ -99,7 +101,7 @@ test("clear deletes in batches instead of one round-trip per key", async () => {
     assert.deepEqual(fake.calls, ["del:2", "del:2", "del:1"]);
 });
 
-test("clear is a no-op when the namespace holds nothing", async () => {
+void test("clear is a no-op when the namespace holds nothing", async () => {
     const fake = createFakeRedis({ "internal:444": "{}" });
 
     const store = new RedisQueueStore(fake as unknown as RedisClient);

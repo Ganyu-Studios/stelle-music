@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unnecessary-condition -- assert.equal/deepEqual type predicates narrow types that are already known; the runtime assertions are the point. */
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { BoundCacheAdapterFactory, CacheAdapter, CacheAdapterOptions } from "#stelle/classes/modules/adapters/CacheAdapter.js";
@@ -19,14 +20,14 @@ export function cacheAdapterContract(name: string, createAdapter: BoundCacheAdap
     const options = (namespace: string): CacheAdapterOptions => ({ limit: 100, expire: 300_000, namespace });
     const adapter = <T>(): CacheAdapter<T> => createAdapter<T>(options(`contract-${++namespaces}`));
 
-    test(`${name}: a key that was never set is a miss (undefined)`, async (): Promise<void> => {
+    void test(`${name}: a key that was never set is a miss (undefined)`, async (): Promise<void> => {
         const cache = adapter<string>();
 
         assert.equal(await cache.get("missing"), undefined);
         assert.equal(await cache.has("missing"), false);
     });
 
-    test(`${name}: set stores a value and returns the adapter`, async (): Promise<void> => {
+    void test(`${name}: set stores a value and returns the adapter`, async (): Promise<void> => {
         const cache = adapter<{ value: string }>();
 
         assert.equal(await cache.set("present", { value: "cached" }), cache);
@@ -34,7 +35,7 @@ export function cacheAdapterContract(name: string, createAdapter: BoundCacheAdap
         assert.equal(await cache.has("present"), true);
     });
 
-    test(`${name}: a cached null (negative cache) stays null, apart from a miss`, async (): Promise<void> => {
+    void test(`${name}: a cached null (negative cache) stays null, apart from a miss`, async (): Promise<void> => {
         const cache = adapter<string | null>();
 
         await cache.set("negative", null);
@@ -43,7 +44,7 @@ export function cacheAdapterContract(name: string, createAdapter: BoundCacheAdap
         assert.equal(await cache.has("negative"), true);
     });
 
-    test(`${name}: a Date comes back as a Date`, async (): Promise<void> => {
+    void test(`${name}: a Date comes back as a Date`, async (): Promise<void> => {
         const cache = adapter<{ createdAt: Date }>();
         const createdAt = new Date("2026-01-01T00:00:00.000Z");
 
@@ -54,7 +55,7 @@ export function cacheAdapterContract(name: string, createAdapter: BoundCacheAdap
         assert.equal(cached.createdAt.getTime(), createdAt.getTime());
     });
 
-    test(`${name}: set overwrites the previous value`, async (): Promise<void> => {
+    void test(`${name}: set overwrites the previous value`, async (): Promise<void> => {
         const cache = adapter<number>();
 
         await cache.set("key", 1);
@@ -63,7 +64,7 @@ export function cacheAdapterContract(name: string, createAdapter: BoundCacheAdap
         assert.equal(await cache.get("key"), 2);
     });
 
-    test(`${name}: delete removes a value and reports whether it existed`, async (): Promise<void> => {
+    void test(`${name}: delete removes a value and reports whether it existed`, async (): Promise<void> => {
         const cache = adapter<number>();
 
         await cache.set("key", 1);
@@ -73,7 +74,7 @@ export function cacheAdapterContract(name: string, createAdapter: BoundCacheAdap
         assert.equal(await cache.delete("key"), false);
     });
 
-    test(`${name}: collections with different namespaces don't share keys`, async (): Promise<void> => {
+    void test(`${name}: collections with different namespaces don't share keys`, async (): Promise<void> => {
         const first = adapter<string>();
         const second = adapter<string>();
 
@@ -84,7 +85,7 @@ export function cacheAdapterContract(name: string, createAdapter: BoundCacheAdap
         assert.equal(await second.get("guild-1"), "second");
     });
 
-    test(`${name}: clear only empties its own collection`, async (): Promise<void> => {
+    void test(`${name}: clear only empties its own collection`, async (): Promise<void> => {
         const first = adapter<string>();
         const second = adapter<string>();
 
