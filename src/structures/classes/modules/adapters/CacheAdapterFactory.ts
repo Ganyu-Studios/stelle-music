@@ -10,18 +10,18 @@ import { RedisCacheAdapter } from "#stelle/classes/modules/adapters/RedisCacheAd
 import { InvalidConfiguration } from "#stelle/utils/errors.js";
 
 /**
- * The built-in cache backends, selectable by name in the config's `cache.adapter`.
- * @type {Record<string, CacheAdapterFactory>}
- */
-export const BuiltinCacheAdapters = {
-    memory: <T>(options: CacheAdapterOptions): CacheAdapter<T> => new MemoryCacheAdapter<T>(options),
-    redis: <T>(options: CacheAdapterOptions, client: UsingClient): CacheAdapter<T> => new RedisCacheAdapter<T>(client.redis, options),
-} as const satisfies Record<string, CacheAdapterFactory>;
-
-/**
  * The name of a built-in cache backend.
  */
-export type BuiltinCacheAdapterName = keyof typeof BuiltinCacheAdapters;
+export type BuiltinCacheAdapterName = "memory" | "redis";
+
+/**
+ * The built-in cache backends, selectable by name in the config's `cache.adapter`.
+ * @type {Record<BuiltinCacheAdapterName, CacheAdapterFactory>}
+ */
+export const BuiltinCacheAdapters: Record<BuiltinCacheAdapterName, CacheAdapterFactory> = {
+    memory: <T>(options: CacheAdapterOptions): CacheAdapter<T> => new MemoryCacheAdapter<T>(options),
+    redis: <T>(options: CacheAdapterOptions, client: UsingClient): CacheAdapter<T> => new RedisCacheAdapter<T>(client.redis, options),
+};
 
 /**
  * Resolve the configured cache backend: a built-in one by name, or the custom factory set as `cache.adapter`.
