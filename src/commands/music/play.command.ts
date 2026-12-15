@@ -34,6 +34,35 @@ import { playQuery } from "#stelle/utils/functions/manager/play.js";
  */
 const AUTOCOMPLETE_BUDGET: number = 2_500;
 
+/**
+ * Discord's maximum length for an autocomplete choice value. A single longer value fails the whole response
+ * (Invalid Form Body 50035, APPLICATION_COMMAND_OPTIONS_VALUE_TOO_LARGE).
+ * @type {number}
+ */
+const CHOICE_VALUE_LIMIT: number = 100;
+
+/**
+ *
+ * The value an autocomplete choice submits for a track: its URL, which plays that exact track, or, when the URL is too
+ * long for a choice value (e.g. SoundCloud or Apple Music URLs built from long titles), its title and author, which
+ * the command then searches like any typed query.
+ * @param {TrackStructure} track The track to pick.
+ * @returns {string} The choice value, at most {@link CHOICE_VALUE_LIMIT} characters.
+ */
+function choiceValue(track: TrackStructure): string {
+    const { uri, title, author } = track.info;
+    if (uri.length <= CHOICE_VALUE_LIMIT) return uri;
+
+    // Cut by code points, so a surrogate pair (e.g. an emoji in the title) is never split in half.
+    let value: string = "";
+    for (const char of `${title} ${author}`) {
+        if (value.length + char.length > CHOICE_VALUE_LIMIT) break;
+        value += char;
+    }
+
+    return value.trim();
+}
+
 const options = {
     query: createStringOption({
         onAutocompleteError: (interaction, error) => OverridesOps.autocompleteError(interaction, error),
@@ -81,7 +110,7 @@ const options = {
 
                     return {
                         name: `${UtilsOps.truncate(track.info.title, 45)} (${duration}) - ${UtilsOps.truncate(track.info.author, 30)}`,
-                        value: track.info.uri,
+                        value: choiceValue(track),
                     };
                 }),
             );
