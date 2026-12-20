@@ -21,6 +21,7 @@ She has been created with the following technologies:
 
 - [🐐 What is Stelle?](#-what-is-stelle)
 - [🔰 Features](#-features)
+- [🚀 Quick start](#-quick-start)
 - [📦 Wiki](#-wiki)
 - [🤝 Contributing](#-contributing)
 - [⭐️ Show your support](#️-show-your-support)
@@ -36,39 +37,47 @@ Stelle packs a full music experience, and more:
 - 🎶 **PLAYBACK**: Play from multiple sources with search **autocomplete**, a full **queue**, plus `loop`, `shuffle`, `seek`, `move`, `volume` and more.
 - ♾️ **AUTOPLAY**: Keeps the music going with related tracks when the queue runs dry.
 - 📜 **LYRICS**: Live lyrics for the currently playing track.
-- 📂 **PLAYLISTS**: Save and load your own playlists.
-- 🕒 **24/7**: Keep Stelle in the voice channel around the clock.
+- 📂 **PLAYLISTS**: Save, manage and load your own playlists, public or private.
+- 🕒 **24/7**: Keep Stelle in the voice channel around the clock, with auto-pause and auto-reconnect.
 - 📺 **REQUEST CHANNEL**: A dedicated channel with a now-playing panel and controls.
+- 🖼️ **NOW-PLAYING BANNER**: A custom image rendered for the current track.
 - 🎧 **MUSIC QUIZ**: A guess-the-song game — Stelle plays snippets while players race to name the **title** and **artist**, with a live leaderboard.
 
 ### ⚙️ Core
 
 - ⚡ **NO HANDLERS**: Stelle wires everything for you, you just have to implement it.
-- 🗄️ **DATABASE**: `Prisma` as `ORM` over `MongoDB`, with a configurable cache adapter (in-memory by default) and a `Redis`-backed queue store.
+- 🗄️ **DATABASE**: `Prisma` as `ORM` over `MongoDB`, with a `Redis`-backed queue store and a [configurable cache](https://github.com/Ganyu-Studios/stelle-music/wiki/Configuration#%EF%B8%8F-cache): in-memory, `Redis` or your own adapter.
+- ♻️ **SESSION RESUME**: Players survive a bot or Lavalink node restart.
+- 🐳 **DOCKER**: Self-host the bot, `MongoDB` and `Redis` with one command.
 - 🌐 **LOCALIZATION**: Switch the locale to your liking (English & Spanish included).
 - ⌨️ **COMMANDS**: Both `slash` and `prefix` commands out of the box.
 - 🧊 **COOLDOWN**: Anti-spam on commands.
 - 🕹️ **CONTROL**: Stelle provides a necessary (_that I consider_) control over the music.
 
-The database cache uses the in-memory adapter by default. To select another backend, set `cache.adapter` to
-`"memory"` or `"redis"` in the Stelle configuration. The Redis adapter uses the Redis connection already configured for
-the bot and keeps its keys under a dedicated namespace.
+- Want to see more? Add the bot and see!
 
-To plug in a custom backend, implement `CacheAdapter` and set `cache.adapter` to a factory. It is called once per cache
-collection with that collection's options (`limit`, `expire`, `namespace`) and the client:
+## 🚀 Quick start
 
-```ts
-cache: {
-    adapter: <T>(options, client) => new MyCacheAdapter<T>(options, client),
-    limit: 5,
-    expire: ms("5mins"),
-},
+You need [Bun](https://bun.sh/docs/installation) 1.4.4 or newer, a `MongoDB` database, a `Redis` server and a [Lavalink](https://lavalink.dev) node.
+
+```bash
+git clone https://github.com/Ganyu-Studios/stelle-music.git
+cd stelle-music
+bun install
 ```
 
-Validate it with the shared contract tests (`tests/helpers/cache-adapter-contract.ts`), the same suite the built-in
-adapters run. The backend is created at startup, so switching it takes a restart.
+1. Copy `.env.example` to `.env` and fill it in.
+2. Create `src/config/local.config.ts` from `default.config.ts`, and set your Lavalink nodes, developer ids and channels.
+3. Set up the database and start the bot:
 
-- Want to see more? Add the bot and see!
+```bash
+bun run db
+bun run start
+```
+
+Prefer containers? `docker compose up -d --build` also brings up `MongoDB` and `Redis`; see the [Docker guide](https://github.com/Ganyu-Studios/stelle-music/wiki/Docker).
+
+> Coming from v3.x? Read the [upgrade guide](https://github.com/Ganyu-Studios/stelle-music/wiki/Upgrading) first: the runtime, the config and the database schema changed.
 
 ## 📦 Wiki!
 
