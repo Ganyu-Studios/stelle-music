@@ -6,7 +6,8 @@
 	"recommendations": [
 		"usernamehw.errorlens",
 		"yoavbls.pretty-ts-errors",
-		"biomejs.biome"
+		"oxc.oxc-vscode",
+		"MARCROCK22.veslint"
 	],
 	// List of extensions recommended by VS Code that should not be recommended for users of this workspace.
 	"unwantedRecommendations": [
