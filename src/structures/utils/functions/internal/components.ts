@@ -52,8 +52,8 @@ export const ComponentOps = {
                 components.map((component): APIActionRowComponentTypes => {
                     if (component.type === ComponentType.Button) return updateButton(component);
 
-                    // Text inputs only live in modals, never in message rows, and have no `disabled` field.
-                    if (component.type === ComponentType.TextInput) return component;
+                    // Neither has a `disabled` field: text inputs only live in modals, and overflow menus can't be disabled.
+                    if (component.type === ComponentType.TextInput || component.type === ComponentType.OverflowMenu) return component;
 
                     // Non-button row components (e.g. select menus) only support the blanket disable toggle; label,
                     // style and emoji are button-only, so they're skipped here. Without this, a select-menu row (like
