@@ -267,7 +267,7 @@ const RoundOps = {
     async next(client: UsingClient, session: QuizSession): Promise<void> {
         // The player can vanish mid-game (e.g. the bot is disconnected from voice → hoshimi's autoDestroy). Don't play
         // on a corpse: interrupt the game (dropping its state and notifying the channel) instead of advancing.
-        if (client.manager.getPlayer(session.guildId) !== session.player) return QuizOps.interrupt(client, session.guildId);
+        if (client.manager.playerManager.get(session.guildId) !== session.player) return QuizOps.interrupt(client, session.guildId);
 
         session.index++;
 
@@ -396,11 +396,11 @@ export const QuizOps = {
 
         if (sessions.has(guildId)) return { ok: false, reason: "alreadyRunning" };
         // A regular player is already busy in this guild; don't hijack an ongoing session with a quiz.
-        if (client.manager.getPlayer(guildId)) return { ok: false, reason: "busy" };
+        if (client.manager.playerManager.get(guildId)) return { ok: false, reason: "busy" };
 
         const { defaultVolume } = await client.database.players.get(guildId);
 
-        const player = client.manager.createPlayer({
+        const player = client.manager.playerManager.create({
             guildId,
             textId: channelId,
             voiceId: voice.id,

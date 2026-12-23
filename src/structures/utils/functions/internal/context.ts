@@ -87,7 +87,7 @@ export const StelleContext = extendContext((i) => ({
      */
     getPlayer(this: AnyContext): PlayerStructure | undefined {
         if (!this.guildId) return undefined;
-        return this.client.manager.getPlayer(this.guildId);
+        return this.client.manager.playerManager.get(this.guildId);
     },
 }));
 

@@ -29,7 +29,7 @@ export async function startupListener(client: UsingClient, node: NodeStructure):
             continue;
         }
 
-        if (client.manager.getPlayer(session.guildId)) continue;
+        if (client.manager.playerManager.get(session.guildId)) continue;
 
         // The voice channel may be gone (deleted, or the bot was removed from the guild): prune the session instead of
         // failing a connect against a dead channel on every startup.
@@ -43,7 +43,7 @@ export async function startupListener(client: UsingClient, node: NodeStructure):
 
         // Restore each guild in isolation: one failure (missing perms, node hiccup) must not abort the rest.
         try {
-            const player = client.manager.createPlayer({ ...session.options, node: node.id, volume: session.volume });
+            const player = client.manager.playerManager.create({ ...session.options, node: node.id, volume: session.volume });
 
             if (session.messageId) await player.data.set("messageId", session.messageId);
             if (session.enabledAutoplay) await player.data.set("enabledAutoplay", session.enabledAutoplay);

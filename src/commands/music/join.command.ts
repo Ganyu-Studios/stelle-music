@@ -63,7 +63,7 @@ export default class JoinCommand extends Command {
         const channel: AllGuildVoiceChannels = options.voice ?? voice;
         if (channel.guildId !== ctx.guildId) return ctx.errorReply(messages.events.no.guildMatch, { content: "" });
 
-        const player = client.manager.createPlayer({
+        const player = client.manager.playerManager.create({
             guildId: ctx.guildId,
             textId: channelId,
             voiceId: channel.id,

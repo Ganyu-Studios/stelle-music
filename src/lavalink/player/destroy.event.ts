@@ -16,7 +16,7 @@ import { Sessions } from "#stelle/utils/manager/sessions.js";
  * @returns {Promise<void>} A promise that resolves once the player is reconnected.
  */
 async function reconnect(client: UsingClient, session: SessionJson): Promise<void> {
-    const player = client.manager.createPlayer({ ...session.options });
+    const player = client.manager.playerManager.create({ ...session.options });
 
     await player.connect();
 

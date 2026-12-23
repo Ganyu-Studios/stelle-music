@@ -141,7 +141,9 @@ async function runListener(options: HarnessOptions = {}): Promise<{ applied: boo
             // Tests do not log.
         },
         manager: {
-            getPlayer: (): FakePlayer | undefined => (hasPlayer ? player : undefined),
+            playerManager: {
+                get: (): FakePlayer | undefined => (hasPlayer ? player : undefined),
+            },
         },
     };
 

@@ -14,7 +14,7 @@ const createPlayerGuard = (
     createMiddleware<void>(async ({ context, stop, next }) => {
         if (!context.inGuild()) return next();
 
-        const player: PlayerStructure | undefined = context.client.manager.getPlayer(context.guildId);
+        const player: PlayerStructure | undefined = context.client.manager.playerManager.get(context.guildId);
         if (!player) return stop();
 
         if (await check(player)) return next();
@@ -53,7 +53,7 @@ export const checkPlayer: MiddlewareContext<{ player: PlayerStructure }, AnyCont
         // A player can only exist within a guild.
         if (!context.inGuild()) return stop();
 
-        const player: PlayerStructure | undefined = context.client.manager.getPlayer(context.guildId);
+        const player: PlayerStructure | undefined = context.client.manager.playerManager.get(context.guildId);
         if (!player) {
             const { messages } = await context.locale();
             await context.errorReply(messages.events.no.player, { ephemeral: true });

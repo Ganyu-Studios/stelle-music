@@ -62,7 +62,7 @@ export default class LoadSubcommand extends SubCommand {
 
         const { defaultVolume } = await client.database.players.get(ctx.guildId);
 
-        const player = client.manager.createPlayer({
+        const player = client.manager.playerManager.create({
             guildId: ctx.guildId,
             textId: channelId,
             voiceId: voice.id,

@@ -93,7 +93,7 @@ export async function playQuery(options: PlayQueryOptions): Promise<PlayQueryRes
 
     const { defaultVolume, searchPlatform } = await client.database.players.get(guildId);
 
-    const player = client.manager.createPlayer({
+    const player = client.manager.playerManager.create({
         guildId,
         textId,
         voiceId: voice.id,

@@ -255,7 +255,7 @@ export const PlaylistOps = {
 
         const { defaultVolume } = await ctx.client.database.players.get(ctx.guildId);
 
-        const player = ctx.client.manager.createPlayer({
+        const player = ctx.client.manager.playerManager.create({
             guildId: ctx.guildId,
             textId: ctx.channelId,
             voiceId: voice.id,

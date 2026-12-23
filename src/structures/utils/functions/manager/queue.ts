@@ -17,7 +17,7 @@ export async function displayQueue(ctx: AnyContext): Promise<void> {
 
     const guild: Guild<"cached" | "api"> = await ctx.guild();
 
-    const player: PlayerStructure | undefined = client.manager.getPlayer(guild.id);
+    const player: PlayerStructure | undefined = client.manager.playerManager.get(guild.id);
     if (!player) return;
 
     const limit = 20;

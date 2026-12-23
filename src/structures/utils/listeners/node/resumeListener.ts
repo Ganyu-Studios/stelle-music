@@ -29,7 +29,7 @@ export async function resumeListener(client: UsingClient, node: NodeStructure, p
                 continue;
             }
 
-            const player = client.manager.createPlayer({
+            const player = client.manager.playerManager.create({
                 ...session.options,
                 guildId: data.guildId,
                 volume: data.volume,

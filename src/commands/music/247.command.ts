@@ -56,9 +56,9 @@ export default class TwentyFourSevenCommand extends Command {
 
         const { defaultVolume } = await client.database.players.get(guildId);
 
-        // Create-or-get: `createPlayer` returns the existing player when one already exists for the guild, so 24/7 can
-        // be toggled with or without an active player — no `checkPlayer` guard needed.
-        const player = client.manager.createPlayer({
+        // Create-or-get: `playerManager.create` returns the existing player when one already exists for the guild, so 24/7
+        // can be toggled with or without an active player — no `checkPlayer` guard needed.
+        const player = client.manager.playerManager.create({
             guildId,
             voiceId: voice.id,
             textId: channelId,

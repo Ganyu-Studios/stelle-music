@@ -20,7 +20,7 @@ export async function playerListener(client: UsingClient, newState: VoiceState, 
 
     const { guildId } = newState;
 
-    const player: PlayerStructure | undefined = client.manager.getPlayer(guildId);
+    const player: PlayerStructure | undefined = client.manager.playerManager.get(guildId);
     if (!player) return;
 
     // Stage channels place every new member as suppressed ("audience"), and Discord denies the audio of a

@@ -9,7 +9,7 @@ import type { NodelinkLyrics } from "#stelle/types/index.js";
 export class HoshimiLyricsManager extends LyricsManager {
     public override async current(guildId: string, skipSource?: boolean): Promise<LyricsResult | null> {
         if (this.node.isNodelink()) {
-            const player: PlayerStructure | undefined = this.node.nodeManager.manager.getPlayer(guildId);
+            const player: PlayerStructure | undefined = this.node.nodeManager.manager.playerManager.get(guildId);
             if (!player) return null;
 
             const current: TrackStructure | null = player.queue.current;
