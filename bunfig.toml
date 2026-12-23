@@ -1,9 +1,8 @@
 [install]
 # Supply-chain cooldown: only install versions published at least a day ago (pnpm's built-in default).
 minimumReleaseAge = 86400 # seconds
-# Exceptions: dev builds of hoshimi/seyfert are installed as soon as they are published.
-# imagescript 3.20.4 carries the 4.0 API names the image code uses; remove it once it ages past the cooldown.
-# veslint 0.51.0 carries the JSON `ignores` support; remove these once they age past the cooldown.
+# Exceptions: every version of these packages (dev builds included) is installed as soon as it is published.
+# veslint ships one binary package per platform, and each one needs its own entry.
 minimumReleaseAgeExcludes = [
     "hoshimi",
     "seyfert",
