@@ -58,7 +58,7 @@
     },
     "dependencies": {
         "@prisma/client": "6.19.3",
-        "hoshimi": "^0.6.3-dev-51211462340.0",
+        "hoshimi": "^0.6.3-dev-51219511850.0",
         "imagescript": "^4.4.2",
         "meowdb": "^2.2.3",
         "seyfert": "^6.2.1",
