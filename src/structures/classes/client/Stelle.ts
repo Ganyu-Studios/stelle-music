@@ -14,6 +14,7 @@ import { StelleMiddlewares } from "#stelle/middlewares/index.js";
 import type { StelleConfiguration } from "#stelle/types/index.js";
 import { Configuration } from "#stelle/utils/data/configuration.js";
 import { StelleMeta, StellePaths, StelleRedis, StelleText } from "#stelle/utils/data/constants.js";
+import { reloadConfig } from "#stelle/utils/functions/internal/config.js";
 import { StelleContext } from "#stelle/utils/functions/internal/context.js";
 import { LoggerOps } from "#stelle/utils/functions/internal/logger.js";
 import { OverridesOps } from "#stelle/utils/functions/internal/overrides.js";
@@ -177,7 +178,7 @@ export class Stelle extends Client<PluginsDefinition, true> {
             await this.commands.reloadAll();
             await this.langs.reloadAll();
             await this.manager.reloadAll();
-            await this.config.reload();
+            await reloadConfig();
 
             await this.uploadCommands({ cachePath });
 

@@ -1,10 +1,10 @@
 import { Structures } from "hoshimi";
 import { HoshimiLyricsManager } from "#stelle/classes/manager/LyricsManager.js";
-import { Configuration } from "#stelle/utils/data/configuration.js";
+import { loadConfig } from "#stelle/utils/functions/internal/config.js";
 import { LoggerOps } from "#stelle/utils/functions/internal/logger.js";
 
 // The configuration now is dynamically loaded, so we need to call it first.
-await Configuration.load();
+await loadConfig();
 
 import { Logger } from "seyfert";
 import { Stelle } from "#stelle/classes/client/Stelle.js";

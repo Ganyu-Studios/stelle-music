@@ -228,7 +228,7 @@ interface Playlists {
 /**
  * The configuration interface.
  */
-export interface InternalStelleConfiguration {
+export interface StelleConfiguration {
     /**
      * The default locale.
      * @default "en-US"
@@ -353,23 +353,4 @@ export interface InternalStelleConfiguration {
      * @type {Quiz}
      */
     quiz: Quiz;
-}
-
-/**
- * The loadable configuration interface.
- * @interface StelleConfiguration
- * @extends {InternalStelleConfiguration}
- */
-// where the magic occurs
-export interface StelleConfiguration extends InternalStelleConfiguration {
-    /**
-     * Loads the configuration.
-     * @returns {Promise<void>} A promise that resolves when the configuration is loaded.
-     */
-    load(): Promise<void>;
-    /**
-     * Reloads the configuration.
-     * @returns {Promise<void>} A promise that resolves when the configuration is reloaded.
-     */
-    reload(): Promise<void>;
 }

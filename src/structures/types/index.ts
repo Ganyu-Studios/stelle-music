@@ -3,7 +3,7 @@ import type { User, ButtonStyle, PermissionFlagsBits } from "seyfert";
 import type { Awaitable, EmojiResolvable } from "seyfert/lib/common/index.js";
 
 export * from "#stelle/types/client/components.js";
-export type { InternalStelleConfiguration, StelleConfiguration } from "#stelle/types/client/configuration.js";
+export type { StelleConfiguration } from "#stelle/types/client/configuration.js";
 export type {
     AutoplayState,
     ConstantsMeta,
